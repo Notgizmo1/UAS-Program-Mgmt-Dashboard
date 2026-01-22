@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Flight Schedule</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 50px auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #2c3e50; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 12px 30px; font-size: 16px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px; }
+        button:hover { background: #2980b9; }
+        .delete-btn { background: #e74c3c; padding: 8px 15px; font-size: 14px; }
+        .delete-btn:hover { background: #c0392b; }
+        .flight-list { margin-top: 30px; }
+        .flight-card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; border-left: 4px solid #3498db; }
+        .success { background: #2ecc71; color: white; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .time-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    </style>
+</head>
+<body>
+    <h1>✈️ Edit Flight Schedule</h1>
+    <div id="message"></div>
+    <form id="flight-form">
+        <div class="form-group">
+            <label>Flight Date:</label>
+            <input type="date" id="date" required>
+        </div>
+        <div class="time-group">
+            <div class="form-group">
+                <label>Flight Window Start:</label>
+                <input type="time" id="start-time" required>
+            </div>
+            <div class="form-group">
+                <label>Flight Window End:</label>
+                <input type="time" id="end-time" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Drone:</label>
+            <input type="text" id="drone" placeholder="e.g., DJI Matrice 300" required>
+        </div>
+        <div class="form-group">
+            <label>Mission:</label>
+            <input type="text" id="mission" placeholder="e.g., Payload testing" required>
+        </div>
+        <div class="form-group">
+            <label>Pilot:</label>
+            <input type="text" id="pilot" required>
+        </div>
+        <div class="form-group">
+            <label>Observer (optional):</label>
+            <input type="text" id="observer">
+        </div>
+        <button type="submit">Add Flight</button>
+        <button type="button" onclick="clearSchedule()" class="delete-btn">Clear All</button>
+    </form>
+    <div class="flight-list">
+        <h2>Scheduled Flights</h2>
+        <div id="flights"></div>
+    </div>
+    <script>
+        document.getElementById('date').valueAsDate = new Date();
+        loadFlights();
+        document.getElementById('flight-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            addFlight();
+        });
+        function addFlight() {
+            const flight = {
+                date: document.getElementById('date').value,
+                startTime: document.getElementById('start-time').value,
+                endTime: document.getElementById('end-time').value,
+                drone: document.getElementById('drone').value,
+                mission: document.getElementById('mission').value,
+                pilot: document.getElementById('pilot').value,
+                observer: document.getElementById('observer').value
+            };
+            let flights = JSON.parse(localStorage.getItem('flights') || '[]');
+            flights.push(flight);
+            flights.sort((a, b) => {
+                const dateA = a.date || '';
+                const dateB = b.date || '';
+                if (dateA !== dateB) return dateA.localeCompare(dateB);
+                const timeA = a.startTime || a.time || '';
+                const timeB = b.startTime || b.time || '';
+                return timeA.localeCompare(timeB);
+            });
+            localStorage.setItem('flights', JSON.stringify(flights));
+            saveToFile(flights);
+            document.getElementById('flight-form').reset();
+            document.getElementById('date').valueAsDate = new Date();
+            showMessage('Flight added!');
+            loadFlights();
+        }
+        function loadFlights() {
+            const flights = JSON.parse(localStorage.getItem('flights') || '[]');
+            const container = document.getElementById('flights');
+            if (flights.length === 0) {
+                container.innerHTML = '<p>No flights scheduled</p>';
+                return;
+            }
+            container.innerHTML = flights.map((flight, index) => {
+                const dateStr = flight.date || 'Today';
+                const timeStr = flight.startTime && flight.endTime ? flight.startTime + '-' + flight.endTime : (flight.time || 'TBD');
+                return '<div class="flight-card"><strong>' + dateStr + ' ' + timeStr + '</strong> - ' + flight.drone + '<br>' + flight.mission + '<br><small>Pilot: ' + flight.pilot + ' | Observer: ' + (flight.observer || 'None') + '</small><button onclick="deleteFlight(' + index + ')" class="delete-btn" style="margin-top:10px;">Delete</button></div>';
+            }).join('');
+        }
+        function deleteFlight(index) {
+            let flights = JSON.parse(localStorage.getItem('flights') || '[]');
+            flights.splice(index, 1);
+            localStorage.setItem('flights', JSON.stringify(flights));
+            saveToFile(flights);
+            showMessage('Flight deleted');
+            loadFlights();
+        }
+        function clearSchedule() {
+            if (confirm('Clear all flights?')) {
+                localStorage.setItem('flights', '[]');
+                saveToFile([]);
+                showMessage('Schedule cleared');
+                loadFlights();
+            }
+        }
+        function saveToFile(flights) {
+            fetch('/save-schedule', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(flights)
+            }).then(function(response) {
+                if (response.ok) {
+                    console.log('Saved to server');
+                }
+            }).catch(function(err) {
+                console.error('Error:', err);
+            });
+        }
+        function showMessage(msg) {
+            const div = document.getElementById('message');
+            div.innerHTML = '<div class="success">' + msg + '</div>';
+            setTimeout(function() { div.innerHTML = ''; }, 3000);
+        }
+    </script>
+</body>
+</html>

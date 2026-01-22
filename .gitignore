@@ -1,0 +1,26 @@
+# Cache and logs
+*.log
+*.cache
+__pycache__/
+.DS_Store
+
+# User data - don't commit personal images/data
+flight-schedule/schedule.json
+aircraft-counter/incident-image.jpg
+flight-schedule/logo.png
+
+# Backup files
+*.backup
+*.old
+*.save
+*~
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+Thumbs.db
+.directory

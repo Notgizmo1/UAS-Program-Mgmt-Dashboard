@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNFE Weather - Flight Operations</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            overflow: hidden;
+        }
+        .header { text-align: center; margin-bottom: 10px; flex-shrink: 0; }
+        .airport-code { font-size: 2.5rem; font-weight: 700; letter-spacing: 5px; margin-bottom: 5px; }
+        .timestamp { font-size: 1rem; opacity: 0.7; }
+        .main-content { display: grid; grid-template-columns: 1.5fr 1fr; gap: 15px; flex: 1; min-height: 0; overflow: hidden; }
+        .left-panel { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+        .status-card { background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 15px; border: 2px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); overflow: auto; }
+        .go-status { text-align: center; padding: 20px; border-radius: 12px; font-size: 2.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; }
+        .go { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); box-shadow: 0 0 30px rgba(56, 239, 125, 0.4); }
+        .caution { background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%); box-shadow: 0 0 30px rgba(242, 201, 76, 0.4); }
+        .no-go { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); box-shadow: 0 0 30px rgba(235, 51, 73, 0.4); }
+        .conditions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+        .condition-item { background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 8px; }
+        .condition-label { font-size: 0.9rem; opacity: 0.7; margin-bottom: 5px; }
+        .condition-value { font-size: 1.6rem; font-weight: 700; }
+        .metar-display { background: rgba(0, 0, 0, 0.4); padding: 12px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.4; margin-top: 12px; max-height: 100px; overflow-y: auto; }
+        .section-title { font-size: 1.4rem; margin-bottom: 10px; border-bottom: 2px solid rgba(255, 255, 255, 0.3); padding-bottom: 8px; }
+        .taf-section { background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.4; max-height: calc(100vh - 200px); overflow-y: auto; }
+        .warning { background: rgba(235, 51, 73, 0.2); border: 2px solid #eb3349; padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 1rem; }
+        .loading { text-align: center; font-size: 1.5rem; padding: 30px; }
+        .right-panel { display: flex; flex-direction: column; min-height: 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="airport-code">KNFE</div>
+        <div class="timestamp" id="timestamp">Loading...</div>
+    </div>
+    <div class="main-content">
+        <div class="left-panel">
+            <div class="status-card">
+                <div class="go-status" id="flight-status"><div class="loading">Loading Weather Data...</div></div>
+            </div>
+            <div class="status-card">
+                <div class="section-title">Current Conditions</div>
+                <div class="conditions-grid">
+                    <div class="condition-item"><div class="condition-label">Wind</div><div class="condition-value" id="wind">-- KT</div></div>
+                    <div class="condition-item"><div class="condition-label">Gusts</div><div class="condition-value" id="gusts">-- KT</div></div>
+                    <div class="condition-item"><div class="condition-label">Temperature</div><div class="condition-value" id="temp">--°C</div></div>
+                    <div class="condition-item"><div class="condition-label">Clouds</div><div class="condition-value" id="clouds" style="font-size: 1.5rem;">---</div></div>
+                </div>
+                <div class="metar-display" id="metar-raw">Loading METAR...</div>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="section-title">Terminal Forecast (TAF)</div>
+            <div class="taf-section" id="taf">Loading TAF...</div>
+        </div>
+    </div>
+    <script>
+        const AIRPORT = 'KNFE';
+        const WIND_LIMIT = 20;
+        const UPDATE_INTERVAL = 600000;
+        async function fetchWeather() {
+            try {
+                const response = await fetch('/api/weather');
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+                if (data.metar && data.metar.length > 0) parseAndDisplayMetar(data.metar[0]);
+                else { document.getElementById('metar-raw').textContent = 'No METAR data available for KNFE'; document.getElementById('flight-status').innerHTML = '<div class="loading">No weather data available</div>'; }
+                if (data.taf && data.taf.length > 0) displayTaf(data.taf[0]);
+                else document.getElementById('taf').textContent = 'No TAF available for KNFE';
+                updateTimestamp();
+            } catch (error) {
+                console.error('Error fetching weather:', error);
+                document.getElementById('flight-status').innerHTML = '<div class="loading">Error loading weather data</div>';
+                document.getElementById('metar-raw').textContent = `Error: ${error.message}`;
+            }
+        }
+        function parseAndDisplayMetar(metar) {
+            const rawMetar = metar.rawOb || 'No METAR available';
+            document.getElementById('metar-raw').textContent = rawMetar;
+            const windSpeed = metar.wspd || 0;
+            const windGust = metar.wgst || 0;
+            const windDir = metar.wdir || 0;
+            const temp = metar.temp !== undefined ? metar.temp : '--';
+            document.getElementById('wind').textContent = `${windSpeed} KT @ ${windDir}°`;
+            document.getElementById('gusts').textContent = windGust > 0 ? `${windGust} KT` : 'None';
+            if (temp !== '--') {
+                const tempF = (temp * 9/5 + 32).toFixed(0);
+                document.getElementById('temp').textContent = `${temp}°C / ${tempF}°F`;
+            } else document.getElementById('temp').textContent = '--';
+            let cloudText = 'CLR';
+            if (metar.clouds && metar.clouds.length > 0) {
+                cloudText = metar.clouds.map(c => { const cover = c.cover || ''; const base = c.base || ''; return `${cover} ${base}ft`; }).join(', ');
+            } else if (metar.cldCvr1) cloudText = `${metar.cldCvr1} ${metar.cldBas1}ft`;
+            document.getElementById('clouds').textContent = cloudText;
+            const maxWind = Math.max(windSpeed, windGust);
+            let statusClass = 'go';
+            let statusText = '✓ GO';
+            if (maxWind >= WIND_LIMIT) { statusClass = 'no-go'; statusText = '✗ NO GO'; }
+            else if (maxWind >= WIND_LIMIT - 5) { statusClass = 'caution'; statusText = '⚠ CAUTION'; }
+            const statusElement = document.getElementById('flight-status');
+            statusElement.className = `go-status ${statusClass}`;
+            statusElement.textContent = statusText;
+            const existingWarning = document.querySelector('.warning');
+            if (existingWarning) existingWarning.remove();
+            if (maxWind >= WIND_LIMIT - 5) {
+                const warning = document.createElement('div');
+                warning.className = 'warning';
+                warning.textContent = `⚠ Winds ${maxWind >= WIND_LIMIT ? 'exceed' : 'approaching'} ${WIND_LIMIT} knot limit (Current: ${maxWind} KT)`;
+                statusElement.parentElement.appendChild(warning);
+            }
+        }
+        function displayTaf(taf) {
+            const rawTaf = taf.rawTAF || 'No TAF available';
+            document.getElementById('taf').textContent = rawTaf;
+        }
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('timestamp').textContent = `Last Updated: ${now.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+        }
+        fetchWeather();
+        setInterval(fetchWeather, UPDATE_INTERVAL);
+    </script>
+</body>
+</html>
