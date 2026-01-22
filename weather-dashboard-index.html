@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNFE Weather - Flight Operations</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            overflow: hidden;
+        }
+        .header { text-align: center; margin-bottom: 8px; flex-shrink: 0; }
+        .airport-code { font-size: 2.2rem; font-weight: 700; letter-spacing: 5px; margin-bottom: 3px; }
+        .timestamp { font-size: 0.9rem; opacity: 0.7; }
+        .main-content { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; flex: 1; min-height: 0; overflow: hidden; }
+        .left-panel { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+        .status-card { background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 12px; border: 2px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); overflow: auto; }
+        .go-status { text-align: center; padding: 15px; border-radius: 10px; font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; }
+        .go { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); box-shadow: 0 0 30px rgba(56, 239, 125, 0.4); }
+        .caution { background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%); box-shadow: 0 0 30px rgba(242, 201, 76, 0.4); }
+        .no-go { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); box-shadow: 0 0 30px rgba(235, 51, 73, 0.4); }
+        .conditions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .condition-item { background: rgba(0, 0, 0, 0.3); padding: 10px; border-radius: 6px; }
+        .condition-label { font-size: 0.8rem; opacity: 0.7; margin-bottom: 4px; }
+        .condition-value { font-size: 1.4rem; font-weight: 700; }
+        .section-title { font-size: 1.3rem; margin-bottom: 8px; border-bottom: 2px solid rgba(255, 255, 255, 0.3); padding-bottom: 6px; }
+        .airport-section { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .airport-section:last-child { border-bottom: none; margin-bottom: 0; }
+        .airport-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #3498db; }
+        .winds-aloft-section { background: rgba(255, 152, 0, 0.15); border: 2px solid rgba(255, 152, 0, 0.3); padding: 12px; border-radius: 8px; margin-top: 10px; }
+        .winds-aloft-warning { background: rgba(235, 51, 73, 0.2); border: 2px solid #eb3349; padding: 8px; border-radius: 6px; margin-top: 8px; font-size: 0.95rem; font-weight: 600; }
+        .pirep-item { background: rgba(0, 0, 0, 0.2); padding: 8px; margin: 6px 0; border-radius: 6px; border-left: 3px solid #3498db; }
+        .pirep-altitude { font-weight: 700; color: #f39c12; }
+        .pirep-wind { font-weight: 700; color: #e74c3c; }
+        .metar-display { background: rgba(0, 0, 0, 0.4); padding: 10px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 0.75rem; line-height: 1.3; margin-top: 10px; max-height: 80px; overflow-y: auto; }
+        .taf-section { background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.75rem; line-height: 1.3; max-height: calc(100vh - 180px); overflow-y: auto; }
+        .warning { background: rgba(235, 51, 73, 0.2); border: 2px solid #eb3349; padding: 8px; border-radius: 6px; margin-top: 8px; font-size: 0.9rem; }
+        .loading { text-align: center; font-size: 1.3rem; padding: 25px; }
+        .right-panel { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+        .scrollable { max-height: calc(100vh - 200px); overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="airport-code">KNFE / KNTU / KORF</div>
+        <div class="timestamp" id="timestamp">Loading...</div>
+    </div>
+    <div class="main-content">
+        <div class="left-panel">
+            <div class="status-card">
+                <div class="go-status" id="flight-status"><div class="loading">Loading Weather Data...</div></div>
+            </div>
+            <div class="status-card scrollable">
+                <div class="section-title">Surface Conditions</div>
+                <div id="multi-airport-conditions">Loading...</div>
+            </div>
+            <div class="status-card scrollable">
+                <div class="section-title">⚠ Winds Aloft (Critical for Drone Ops)</div>
+                <div id="winds-aloft-section">
+                    <div class="loading" style="padding:15px;">Loading winds aloft data...</div>
+                </div>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="status-card scrollable">
+                <div class="section-title">Terminal Forecasts (TAF)</div>
+                <div class="taf-section" id="taf">Loading TAF...</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const AIRPORTS = ['KNFE', 'KNTU', 'KORF'];
+        const SURFACE_WIND_LIMIT = 20;
+        const ALOFT_WIND_CAUTION = 15;
+        const ALOFT_WIND_LIMIT = 20;
+        const UPDATE_INTERVAL = 600000; // 10 minutes
+        
+        let highestWindsAloft = 0;
+        
+        async function fetchAllWeather() {
+            try {
+                // Fetch surface weather
+                const weatherResponse = await fetch('/api/weather');
+                const weatherData = await weatherResponse.json();
+                
+                if (weatherData.error) throw new Error(weatherData.error);
+                
+                // Display multi-airport surface conditions
+                displayMultiAirportConditions(weatherData.metar || []);
+                
+                // Display TAFs
+                if (weatherData.taf && weatherData.taf.length > 0) {
+                    displayAllTafs(weatherData.taf);
+                } else {
+                    document.getElementById('taf').textContent = 'No TAF available';
+                }
+                
+                // Fetch PIREPs for winds aloft
+                await fetchPireps();
+                
+                // Update overall status
+                updateFlightStatus();
+                updateTimestamp();
+                
+            } catch (error) {
+                console.error('Error fetching weather:', error);
+                document.getElementById('flight-status').innerHTML = '<div class="loading">Error loading weather data</div>';
+            }
+        }
+        
+        function displayMultiAirportConditions(metars) {
+            const container = document.getElementById('multi-airport-conditions');
+            if (!metars || metars.length === 0) {
+                container.innerHTML = '<div class="loading">No METAR data available</div>';
+                return;
+            }
+            
+            container.innerHTML = metars.map(metar => {
+                const airport = metar.icaoId || metar.icao || '???';
+                const windSpeed = metar.wspd || 0;
+                const windGust = metar.wgst || 0;
+                const windDir = metar.wdir || 0;
+                const temp = metar.temp !== undefined ? metar.temp : '--';
+                const maxWind = Math.max(windSpeed, windGust);
+                
+                let cloudText = 'CLR';
+                if (metar.clouds && metar.clouds.length > 0) {
+                    cloudText = metar.clouds.map(c => {
+                        const cover = c.cover || '';
+                        const base = c.base || '';
+                        return `${cover} ${base}ft`;
+                    }).join(', ');
+                } else if (metar.cldCvr1) {
+                    cloudText = `${metar.cldCvr1} ${metar.cldBas1}ft`;
+                }
+                
+                const rawMetar = metar.rawOb || '';
+                
+                return `
+                    <div class="airport-section">
+                        <div class="airport-name">${airport}</div>
+                        <div class="conditions-grid">
+                            <div class="condition-item">
+                                <div class="condition-label">Wind</div>
+                                <div class="condition-value" style="color: ${maxWind >= SURFACE_WIND_LIMIT ? '#e74c3c' : maxWind >= ALOFT_WIND_CAUTION ? '#f39c12' : '#2ecc71'}">${windSpeed} KT @ ${windDir}°</div>
+                            </div>
+                            <div class="condition-item">
+                                <div class="condition-label">Gusts</div>
+                                <div class="condition-value">${windGust > 0 ? windGust + ' KT' : 'None'}</div>
+                            </div>
+                            <div class="condition-item">
+                                <div class="condition-label">Clouds</div>
+                                <div class="condition-value" style="font-size: 1.2rem;">${cloudText}</div>
+                            </div>
+                        </div>
+                        <div class="metar-display">${rawMetar}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        async function fetchPireps() {
+            try {
+                const response = await fetch('/api/pireps');
+                const data = await response.json();
+                
+                displayPireps(data);
+            } catch (error) {
+                console.error('Error fetching PIREPs:', error);
+                document.getElementById('winds-aloft-section').innerHTML = '<div style="padding:10px;">No recent pilot reports available</div>';
+            }
+        }
+        
+        function displayPireps(pireps) {
+            const container = document.getElementById('winds-aloft-section');
+            
+            if (!pireps || pireps.length === 0) {
+                container.innerHTML = `
+                    <div style="padding:10px;">
+                        <strong>No Recent Pilot Reports</strong><br>
+                        <small style="opacity:0.8;">PIREPs provide actual winds aloft observations from aircraft.</small>
+                    </div>
+                    <div class="winds-aloft-warning">
+                        ⚠ <strong>CRITICAL:</strong> Surface winds may differ significantly from winds at 200-400ft AGL.<br>
+                        Monitor PIREPs and use caution during takeoff/landing.
+                    </div>
+                `;
+                return;
+            }
+            
+            // Filter and parse PIREPs for wind information
+            const windPireps = pireps.filter(p => {
+                const raw = (p.rawOb || '').toUpperCase();
+                return raw.includes('/WV') || raw.includes('WIND');
+            }).slice(0, 5); // Show max 5 most recent
+            
+            let maxAloftWind = 0;
+            
+            if (windPireps.length === 0) {
+                container.innerHTML = `
+                    <div style="padding:10px;">
+                        <strong>Recent PIREPs Found</strong><br>
+                        <small style="opacity:0.8;">None contain winds aloft information (${pireps.length} total reports)</small>
+                    </div>
+                    <div class="winds-aloft-warning">
+                        ⚠ <strong>CRITICAL:</strong> Surface winds may differ significantly from winds at 200-400ft AGL.<br>
+                        Monitor PIREPs and use caution during takeoff/landing.
+                    </div>
+                `;
+            } else {
+                const pirepHTML = windPireps.map(pirep => {
+                    const raw = pirep.rawOb || '';
+                    const altitude = pirep.fltlvl || pirep.alt || 'UNK';
+                    const time = pirep.obsTime ? new Date(pirep.obsTime).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) : 'N/A';
+                    
+                    // Try to extract wind speed from raw observation
+                    const windMatch = raw.match(/\/WV\s*(\d{3})(\d{2,3})/);
+                    let windSpeed = 0;
+                    if (windMatch) {
+                        windSpeed = parseInt(windMatch[2]);
+                    }
+                    
+                    if (windSpeed > maxAloftWind) {
+                        maxAloftWind = windSpeed;
+                    }
+                    
+                    const altNum = parseInt(altitude);
+                    const isLowAlt = altNum <= 2000; // Highlight low altitude reports
+                    
+                    return `
+                        <div class="pirep-item" style="${isLowAlt ? 'background: rgba(255,152,0,0.2); border-left-color: #f39c12;' : ''}">
+                            <strong>${time}</strong> | 
+                            <span class="pirep-altitude">FL${altitude}</span>
+                            ${windSpeed > 0 ? `| <span class="pirep-wind">${windSpeed} KT</span>` : ''}
+                            ${isLowAlt ? ' | <strong style="color:#f39c12;">LOW ALT</strong>' : ''}
+                            <div style="font-size:0.85rem; margin-top:4px; opacity:0.9;">${raw}</div>
+                        </div>
+                    `;
+                }).join('');
+                
+                highestWindsAloft = Math.max(highestWindsAloft, maxAloftWind);
+                
+                let warningHTML = '';
+                if (maxAloftWind >= ALOFT_WIND_LIMIT) {
+                    warningHTML = `
+                        <div class="winds-aloft-warning">
+                            ⛔ <strong>WINDS ALOFT EXCEED LIMITS:</strong> ${maxAloftWind} KT reported aloft<br>
+                            <strong>RECOMMEND NO-GO</strong> - High winds at altitude pose significant risk
+                        </div>
+                    `;
+                } else if (maxAloftWind >= ALOFT_WIND_CAUTION) {
+                    warningHTML = `
+                        <div class="winds-aloft-warning" style="background: rgba(243,156,18,0.2); border-color: #f39c12;">
+                            ⚠ <strong>CAUTION:</strong> ${maxAloftWind} KT reported aloft<br>
+                            Winds aloft approaching limits - Exercise extreme caution
+                        </div>
+                    `;
+                } else if (windPireps.length > 0) {
+                    warningHTML = `
+                        <div style="background: rgba(46,204,113,0.15); border: 2px solid #2ecc71; padding:8px; border-radius:6px; margin-top:8px;">
+                            ✓ Recent PIREPs show acceptable winds aloft (${maxAloftWind} KT max)
+                        </div>
+                    `;
+                }
+                
+                container.innerHTML = `
+                    <div style="padding:10px;">
+                        <strong>Recent Pilot Reports (${windPireps.length})</strong><br>
+                        <small style="opacity:0.8;">Actual winds aloft from aircraft in the area</small>
+                    </div>
+                    ${pirepHTML}
+                    ${warningHTML}
+                    <div style="margin-top:10px; padding:8px; background:rgba(0,0,0,0.2); border-radius:6px; font-size:0.85rem;">
+                        <strong>Note:</strong> Always check winds aloft before flight. Surface winds can be calm while winds at 200-500ft AGL are dangerous.
+                    </div>
+                `;
+            }
+        }
+        
+        function updateFlightStatus() {
+            // Get max surface wind from all airports
+            const metarElements = document.querySelectorAll('.condition-value');
+            let maxSurfaceWind = 0;
+            metarElements.forEach(el => {
+                const text = el.textContent;
+                const match = text.match(/(\d+)\s*KT/);
+                if (match) {
+                    maxSurfaceWind = Math.max(maxSurfaceWind, parseInt(match[1]));
+                }
+            });
+            
+            // Factor in winds aloft
+            const effectiveMaxWind = Math.max(maxSurfaceWind, highestWindsAloft);
+            
+            let statusClass = 'go';
+            let statusText = '✓ GO';
+            let statusDetail = '';
+            
+            if (effectiveMaxWind >= ALOFT_WIND_LIMIT || highestWindsAloft >= ALOFT_WIND_LIMIT) {
+                statusClass = 'no-go';
+                statusText = '✗ NO GO';
+                statusDetail = highestWindsAloft > maxSurfaceWind ? 
+                    `Winds aloft: ${highestWindsAloft} KT` : 
+                    `Surface winds: ${maxSurfaceWind} KT`;
+            } else if (effectiveMaxWind >= ALOFT_WIND_CAUTION || highestWindsAloft >= ALOFT_WIND_CAUTION) {
+                statusClass = 'caution';
+                statusText = '⚠ CAUTION';
+                statusDetail = highestWindsAloft >= ALOFT_WIND_CAUTION ? 
+                    `Winds aloft: ${highestWindsAloft} KT` : 
+                    `Surface winds: ${maxSurfaceWind} KT`;
+            } else {
+                statusDetail = `Max winds: ${effectiveMaxWind} KT`;
+            }
+            
+            const statusElement = document.getElementById('flight-status');
+            statusElement.className = `go-status ${statusClass}`;
+            statusElement.innerHTML = `${statusText}<div style="font-size:1rem; margin-top:8px; opacity:0.9;">${statusDetail}</div>`;
+        }
+        
+        function displayAllTafs(tafs) {
+            const tafHTML = tafs.map(taf => {
+                const airport = taf.icaoId || '???';
+                const raw = taf.rawTAF || '';
+                return `<div style="margin-bottom:15px;"><strong style="color:#3498db;">${airport}:</strong><br>${raw}</div>`;
+            }).join('');
+            document.getElementById('taf').innerHTML = tafHTML;
+        }
+        
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('timestamp').textContent = 
+                `Last Updated: ${now.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+        }
+        
+        // Initialize
+        fetchAllWeather();
+        setInterval(fetchAllWeather, UPDATE_INTERVAL);
+    </script>
+</body>
+</html>
