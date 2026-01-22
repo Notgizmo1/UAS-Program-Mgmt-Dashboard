@@ -30,6 +30,16 @@ A comprehensive dashboard system for drone flight operations featuring real-time
 - Chromium kiosk mode for clean TV display
 - Auto-start on boot
 
+### ⚠️ Critical Safety Feature: Winds Aloft Monitoring
+
+**Added after near-accident incident** where surface winds were 0kt but winds at 200-400ft AGL reached 20kt.
+
+- **Multi-Airport Display**: KNFE, KNTU, KORF wind comparison
+- **PIREPs Integration**: Real pilot reports of winds aloft
+- **Enhanced Warnings**: Automatic alerts when winds aloft exceed thresholds
+- **Conservative Forecasting**: +5kt buffer applied to surface winds
+
+See [Winds Aloft Guide](docs/WINDS_ALOFT_GUIDE.md) for complete usage instructions.
 ## Requirements
 
 - Raspberry Pi 5 (or similar Linux system with display output)
