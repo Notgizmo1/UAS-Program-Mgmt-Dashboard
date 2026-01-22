@@ -295,7 +295,6 @@ MIT License - See LICENSE file for details
 ## Credits
 
 - Weather data: NOAA Aviation Weather Center & National Weather Service
-- Created for CTO VTOL Team drone operations
 
 ## Support
 
