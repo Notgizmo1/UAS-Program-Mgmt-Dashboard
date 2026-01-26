@@ -1,235 +1,222 @@
-# Drone Flight Operations Dashboard System
+# 🚁 Drone Flight Operations Dashboard System
 
-A comprehensive dashboard system for drone flight operations featuring real-time weather monitoring, flight scheduling with weather forecasts, and safety tracking.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/Notgizmo1/drone-dashboard-system/releases)
+[![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi-red.svg)](https://www.raspberrypi.org/)
 
-## Features
+A comprehensive, safety-focused dashboard system for drone flight operations featuring real-time weather monitoring with **critical winds aloft tracking**, flight scheduling with weather correlation, and aircraft safety tracking.
 
-### 🛩️ Aircraft Safety Counter
-- Days since last aircraft incident tracker
-- Configurable incident details and images
-- Auto-updating display
+**⚠️ Version 1.1.0 includes critical winds aloft monitoring - added after a near-accident where surface winds were 0kt but winds at 200-400ft AGL reached 20kt.**
 
-### 🌤️ Weather Dashboard (KNFE)
-- Real-time METAR/TAF data
-- Current conditions (wind, temperature, clouds, gusts)
-- Go/No-Go flight status indicator (20kt wind limit)
+---
+
+## 📸 Screenshots
+
+<img width="1491" height="931" alt="image" src="https://github.com/user-attachments/assets/1354122f-ac9e-4c6f-be9c-ae0a266ef6cc" />
+<img width="1919" height="891" alt="image" src="https://github.com/user-attachments/assets/5b592c31-f553-4c70-9478-544212d5f29d" />
+
+
+---
+
+## 🌟 Features
+
+### ✈️ Aircraft Safety Counter
+- Real-time countdown since last major aircraft incident
+- Customizable incident details and imagery
+- Professional split-screen layout
+- Automatic updates every second
+
+### 🌤️ Multi-Airport Weather Dashboard **NEW in v1.1.0**
+- **Real-time METAR/TAF** from multiple airports (KNFE, KNTU, KORF)
+- **PIREPs Integration** - Actual winds aloft from pilot reports within 50nm
+- **Critical Winds Aloft Warnings** - Surface vs. altitude wind comparison
+- **Go/No-Go indicators** based on comprehensive wind analysis
+- **Multi-airport comparison** to detect wind shear and local variations
+- Color-coded status (Green=GO, Yellow=CAUTION, Red=NO-GO)
 - Auto-refresh every 10 minutes
 
-### 📋 Flight Schedule with Weather Forecast
-- Flight window scheduling (start/end times)
-- Automatic weather correlation for scheduled flights
-- Color-coded weather indicators:
-  - ✓ Green (GO): Winds < 15kt, no precipitation
-  - ⚠ Yellow (CAUTION): Winds 15-19kt or rain expected
-  - ✗ Red (NO-GO): Winds ≥20kt, snow, or storms
-- Team logo display
-- Today's flights vs. Upcoming flights separation
+### ⚠️ Winds Aloft Safety System **NEW in v1.1.0**
+
+**Why This Matters:** During a recent flight operation, surface winds were 0kt but winds at 200-400ft AGL reached 20kt, nearly causing an accident. This critical feature was added to prevent similar incidents.
+
+Features:
+- Displays recent pilot reports (PIREPs) within 50nm
+- Highlights low-altitude reports (<2000ft) most relevant to drone operations
+- Automatic warnings when winds aloft exceed 15kt (CAUTION) or 20kt (NO-GO)
+- Critical alerts when no PIREPs available but surface winds are calm
+- Conservative wind forecasting with +5kt buffer
+
+**[Read the complete Winds Aloft Safety Guide](docs/WINDS_ALOFT_GUIDE.md)**
+
+### 📋 Flight Schedule with Weather Correlation
+- Flight window scheduling with start/end times
+- Automatic weather forecast integration
+- Color-coded weather indicators for each scheduled flight
+- Today's vs. upcoming flights separation
+- Web-based editor accessible from any network device
+- Team logo integration
+- Conservative wind thresholds with winds aloft consideration
 
 ### 🔄 Auto-Rotating Display
 - 30-second rotation between all three dashboards
 - Chromium kiosk mode for clean TV display
-- Auto-start on boot
+- Auto-start on boot capability
+- Configurable display timing
 
-### ⚠️ Critical Safety Feature: Winds Aloft Monitoring
+---
 
-**Added after near-accident incident** where surface winds were 0kt but winds at 200-400ft AGL reached 20kt.
+## 📋 Requirements
 
-- **Multi-Airport Display**: KNFE, KNTU, KORF wind comparison
-- **PIREPs Integration**: Real pilot reports of winds aloft
-- **Enhanced Warnings**: Automatic alerts when winds aloft exceed thresholds
-- **Conservative Forecasting**: +5kt buffer applied to surface winds
+### Hardware
+- **Raspberry Pi 5** (16GB recommended) or Raspberry Pi 4
+- HDMI display or TV
+- Keyboard/mouse for initial setup
+- Network connection (Ethernet or Wi-Fi)
 
-See [Winds Aloft Guide](docs/WINDS_ALOFT_GUIDE.md) for complete usage instructions.
-## Requirements
+### Software
+- Raspberry Pi OS (64-bit recommended)
+- Python 3.7 or higher
+- Chromium browser
+- Internet connection for weather data
 
-- Raspberry Pi 5 (or similar Linux system with display output)
-- Raspbian/Debian-based OS
-- Python 3.7+
-- Network connection for weather data
-- Display connected via HDMI
+---
 
-## Quick Installation
+## 🚀 Quick Start
+
+### Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/drone-dashboard-system.git
+# 1. Clone the repository
+git clone https://github.com/yourusername/drone-dashboard-system.git
 cd drone-dashboard-system
 
-# Run the installation script
+# 2. Run the installer
 chmod +x install.sh
 ./install.sh
 
-# Configure your settings (optional)
-nano config.sh
-```
+# 3. Add your custom images
+# Copy your incident photo
+cp /path/to/your/photo.jpg ~/aircraft-counter/incident-image.jpg
 
-## Manual Installation
+# Copy your team logo
+cp /path/to/your/logo.png ~/flight-schedule/logo.png
 
-### 1. Install Dependencies
-
-```bash
-sudo apt update
-sudo apt install -y python3 chromium-browser unclutter xdotool
-```
-
-### 2. Copy Files
-
-```bash
-# Copy to home directory
-cp -r aircraft-counter ~/
-cp -r weather-dashboard ~/
-cp -r flight-schedule ~/
-cp scripts/* ~/
-```
-
-### 3. Configure
-
-Edit `~/config.sh`:
-- Set your airport code (default: KNFE)
-- Set wind limits
-- Configure display timing
-- Set auto-start preferences
-
-### 4. Set Up Services
-
-```bash
-# Make scripts executable
-chmod +x ~/start-all-dashboards.sh
-chmod +x ~/rotate-dashboard.sh
-
-# Set up autostart
-mkdir -p ~/.config/lxsession/LXDE-pi/
-cat > ~/.config/lxsession/LXDE-pi/autostart << 'EOF'
-@lxpanel --profile LXDE-pi
-@pcmanfm --desktop --profile LXDE-pi
-@xscreensaver -no-splash
-@xset s off
-@xset -dpms
-@xset s noblank
-@unclutter -idle 0
-@/home/YOUR_USERNAME/start-all-dashboards.sh
-EOF
-
-# Replace YOUR_USERNAME with your actual username
-
-# Enable auto-login
+# 4. Enable auto-login for TV display (recommended)
 sudo raspi-config
-# Navigate to: System Options → Boot / Auto Login → Desktop Autologin
+# Navigate to: System Options → Boot/Auto Login → Desktop Autologin
+
+# 5. Reboot to start automatically
+sudo reboot
 ```
 
-### 5. Add Your Content
-
-#### Aircraft Counter Image:
-```bash
-cp your-incident-image.jpg ~/aircraft-counter/incident-image.jpg
-```
-
-#### Team Logo:
-```bash
-cp your-logo.png ~/flight-schedule/logo.png
-```
-
-#### Update Incident Details:
-Edit `~/aircraft-counter/index.html` and update the `incidentInfo` object.
-
-## Usage
-
-### Starting the Dashboard
+### Manual Start
 
 ```bash
 # Start all services
 ~/start-all-dashboards.sh
 ```
 
-### Managing Flight Schedule
+---
 
-Access the flight scheduler from any browser on your network:
-```
-http://YOUR_PI_IP:8001/edit.html
-```
+## 🖥️ Accessing the Dashboards
 
-Add flights with:
-- Date
-- Flight window (start/end times)
-- Drone model
-- Mission details
-- Pilot and Observer
+### On the Raspberry Pi Display
+- Dashboards automatically rotate every 30 seconds
 
-### Viewing Individual Dashboards
+### From Any Device on Your Network
 
-- Aircraft Counter: `http://YOUR_PI_IP:8000`
-- Weather Dashboard: `http://YOUR_PI_IP:8002`
-- Flight Schedule: `http://YOUR_PI_IP:8001`
+Replace `YOUR_PI_IP` with your Pi's IP address (find with `hostname -I`):
 
-### Manual Controls
+- **Aircraft Counter:** `http://YOUR_PI_IP:8000`
+- **Weather Dashboard:** `http://YOUR_PI_IP:8002`
+- **Flight Schedule Display:** `http://YOUR_PI_IP:8001`
+- **Flight Schedule Editor:** `http://YOUR_PI_IP:8001/edit.html`
 
-```bash
-# Stop rotation
-pkill -f rotate-dashboard
+---
 
-# Show specific dashboard
-DISPLAY=:0 chromium-browser --kiosk http://localhost:8000 &  # Counter
-DISPLAY=:0 chromium-browser --kiosk http://localhost:8002 &  # Weather
-DISPLAY=:0 chromium-browser --kiosk http://localhost:8001 &  # Schedule
+## ⚙️ Configuration
 
-# Restart rotation
-pkill chromium
-~/rotate-dashboard.sh &
+### Customize Airport Codes
+
+Edit `~/weather-dashboard/weather-proxy.py`:
+
+```python
+airports = ['KNFE', 'KNTU', 'KORF']  # Change to your local airports
 ```
 
-## Configuration
+### Adjust Wind Limits
 
-### Airport Code
-Default: KNFE (Fentress Naval Auxiliary Landing Field)
+Edit `~/weather-dashboard/index.html`:
 
-To change, edit:
-- `~/weather-dashboard/weather-proxy.py` - Update coordinates
-- `~/weather-dashboard/index.html` - Update AIRPORT constant
+```javascript
+const SURFACE_WIND_LIMIT = 20;      // Surface NO-GO threshold (kt)
+const ALOFT_WIND_CAUTION = 15;      // Winds aloft CAUTION threshold (kt)
+const ALOFT_WIND_LIMIT = 20;        // Winds aloft NO-GO threshold (kt)
+```
 
-### Wind Limits
-Default: 20 knots for NO-GO, 15 knots for CAUTION
-
-Edit in:
-- `~/weather-dashboard/index.html` - WIND_LIMIT constant
-- `~/flight-schedule/index.html` - Wind thresholds in checkFlightWeather()
-
-### Display Timing
-Default: 30 seconds per dashboard
+### Change Display Timing
 
 Edit `~/rotate-dashboard.sh`:
+
 ```bash
-DISPLAY_TIME=30  # Change to desired seconds
+DISPLAY_TIME=30  # Seconds per dashboard
 ```
 
-### Refresh Intervals
-- Weather Dashboard: 10 minutes (600000ms)
-- Flight Schedule: 10 seconds (10000ms)
-- Weather Forecast: 30 minutes (1800000ms)
+### Customize Incident Information
 
-## Troubleshooting
+Edit `~/aircraft-counter/index.html` and modify the `incidentInfo` object around line 40.
 
-### Dashboard not showing on TV
+---
+
+## 🛡️ Safety Guidelines
+
+### ⚠️ CRITICAL: Always Check Winds Aloft
+
+**Surface winds do NOT represent winds at your operating altitude.**
+
+Before EVERY flight:
+
+1. ✅ Check the weather dashboard for recent PIREPs
+2. ✅ Verify multi-airport wind consistency
+3. ✅ If surface is calm but no PIREPs → **USE EXTREME CAUTION**
+4. ✅ Consider calling Norfolk Tower (KORF) 119.3 MHz for winds at altitude
+5. ✅ When in doubt, **DO NOT FLY**
+
+### Go/No-Go Decision Matrix
+
+- 🟢 **GO**: All winds < 15kt, PIREPs confirm safe conditions
+- 🟡 **CAUTION**: Winds 15-19kt, no recent PIREPs, or marginal conditions
+- 🔴 **NO-GO**: Winds ≥20kt, missing critical data, or unsafe conditions
+
+**Read the [Winds Aloft Safety Guide](docs/WINDS_ALOFT_GUIDE.md) for complete procedures.**
+
+---
+
+## 📚 Documentation
+
+- **[Winds Aloft Safety Guide](docs/WINDS_ALOFT_GUIDE.md)** - Critical safety feature documentation
+- **[CHANGELOG](CHANGELOG.md)** - Version history and updates
+- **[LICENSE](LICENSE)** - MIT License
+
+---
+
+## 🔧 Troubleshooting
+
+### Dashboard Not Auto-Starting After Reboot
+
 ```bash
-# Check if servers are running
-ps aux | grep python3
-ps aux | grep chromium
+# Check if autostart is configured
+cat ~/.config/lxsession/LXDE-pi/autostart
 
-# Check ports
-netstat -tuln | grep -E "8000|8001|8002"
-
-# Restart everything
-pkill chromium
-pkill -f "http.server"
-pkill -f "server.py"
-pkill -f "weather-proxy"
+# Manually start
 ~/start-all-dashboards.sh
 ```
 
-### Weather not updating
+### Weather Data Not Loading
+
 ```bash
-# Test weather endpoint
-curl http://localhost:8002/api/weather
-curl http://localhost:8002/api/forecast
+# Check if weather server is running
+ps aux | grep weather-proxy
 
 # Check logs
 cat /tmp/weather-server.log
@@ -237,84 +224,191 @@ cat /tmp/weather-server.log
 # Restart weather server
 pkill -f weather-proxy
 cd ~/weather-dashboard
-nohup python3 weather-proxy.py > /tmp/weather-server.log 2>&1 &
+python3 weather-proxy.py
 ```
 
-### Flight schedule not saving
+### Port Already in Use Errors
+
 ```bash
-# Check schedule server
-ps aux | grep server.py
-cat /tmp/schedule-server.log
-
-# Verify file permissions
-ls -la ~/flight-schedule/schedule.json
-chmod 644 ~/flight-schedule/schedule.json
-
-# Restart schedule server
+# Kill all dashboard processes
+pkill chromium
+pkill -f "http.server"
+pkill -f weather-proxy
 pkill -f server.py
-cd ~/flight-schedule
-nohup python3 server.py > /tmp/schedule-server.log 2>&1 &
+
+# Wait a moment
+sleep 3
+
+# Restart
+~/start-all-dashboards.sh
 ```
 
-### Browser cache issues
+### Display Rotation Stopped
+
 ```bash
-# Clear Chromium cache
-rm -rf ~/.cache/chromium/*
-rm -rf ~/.config/chromium/Default/Cache/*
+# Kill rotation
+pkill -f rotate-dashboard
+pkill chromium
 
-# Force refresh on TV
-DISPLAY=:0 xdotool key ctrl+shift+r
+# Restart rotation
+~/rotate-dashboard.sh &
 ```
 
-## File Structure
+### Cannot Access from Other Devices
+
+```bash
+# Check if ports are listening
+netstat -tuln | grep -E "8000|8001|8002"
+
+# Check firewall (if enabled)
+sudo ufw status
+
+# Get your Pi's IP address
+hostname -I
+```
+
+---
+
+## 📦 Project Structure
 
 ```
 drone-dashboard-system/
-├── aircraft-counter/
-│   ├── index.html           # Main counter display
-│   └── incident-image.jpg   # Incident photo (add your own)
-├── weather-dashboard/
-│   ├── index.html           # Weather display
-│   └── weather-proxy.py     # Weather API proxy
-├── flight-schedule/
-│   ├── index.html           # Schedule display
-│   ├── edit.html           # Schedule editor
-│   ├── server.py           # Schedule server
-│   ├── schedule.json       # Flight data (auto-generated)
-│   └── logo.png           # Team logo (add your own)
-├── scripts/
-│   ├── start-all-dashboards.sh  # Start all services
-│   └── rotate-dashboard.sh      # Display rotation
-├── docs/
-│   └── screenshot.png      # (optional)
-├── install.sh              # Automated installer
-├── config.sh              # Configuration file
-├── .gitignore             # Git ignore patterns
-├── LICENSE                # MIT License
-└── README.md              # This file
+├── aircraft-counter/          # Safety counter dashboard
+│   ├── index.html
+│   └── incident-image.jpg     # Add your own
+│
+├── weather-dashboard/         # Weather with PIREPs & winds aloft
+│   ├── index.html
+│   └── weather-proxy.py
+│
+├── flight-schedule/           # Schedule with weather correlation
+│   ├── index.html            # Display
+│   ├── edit.html             # Editor
+│   ├── server.py             # Backend
+│   ├── schedule.json         # Auto-generated
+│   └── logo.png              # Add your own
+│
+├── scripts/                   # Startup and rotation scripts
+│   ├── start-all-dashboards.sh
+│   └── rotate-dashboard.sh
+│
+├── docs/                      # Documentation
+│   └── WINDS_ALOFT_GUIDE.md
+│
+├── install.sh                 # Automated installer
+├── CHANGELOG.md               # Version history
+├── LICENSE                    # MIT License
+├── .gitignore                 # Git ignore rules
+└── README.md                  # This file
 ```
 
-## Contributing
+---
 
-Pull requests are welcome! For major changes, please open an issue first.
+## 🔄 Updating
 
-## License
+```bash
+cd drone-dashboard-system
+git pull origin main
 
-MIT License - See LICENSE file for details
+# Copy updated files
+cp weather-dashboard/weather-proxy.py ~/weather-dashboard/
+cp weather-dashboard/index.html ~/weather-dashboard/
+cp flight-schedule/index.html ~/flight-schedule/
 
-## Credits
+# Restart services
+pkill -f weather-proxy
+pkill -f server.py
+~/start-all-dashboards.sh
+```
 
-- Weather data: NOAA Aviation Weather Center & National Weather Service
+---
 
-## Support
+## 🤝 Contributing
 
-For issues or questions:
-- Open a GitHub issue
-- Check the troubleshooting section above
+Contributions are welcome! Here's how you can help:
 
-## Notes
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-- **incident-image.jpg**: You need to add your own incident image
-- **logo.png**: You need to add your team logo
-- **schedule.json**: Auto-generated, don't need to create it
-- Make sure to update usernames in scripts if not using default 'pi' user
+### Development Guidelines
+
+- Test all changes on actual hardware before submitting
+- Update documentation for new features
+- Follow existing code style
+- Add comments for complex logic
+- Update CHANGELOG.md
+
+---
+
+## 📝 Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for detailed version history.
+
+### Latest: Version 1.1.0 (2026-01-23)
+
+**Critical Safety Update:**
+
+- ✨ Multi-airport METAR display (KNFE, KNTU, KORF)
+- ✨ PIREPs integration for actual winds aloft observations
+- ✨ Enhanced go/no-go logic considering winds aloft
+- ✨ Conservative wind buffers (+5kt to forecasts)
+- 📚 Comprehensive winds aloft safety documentation
+- 🐛 Improved auto-start reliability
+- ⚠️ Added critical warnings when PIREPs unavailable
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- **NOAA Aviation Weather Center** - METAR, TAF, and PIREP data
+- **National Weather Service** - Hourly forecast data
+- **Wiggles Team** - Real-world testing and feedback
+- Open source community
+
+---
+
+## ⚠️ Disclaimer
+
+**IMPORTANT SAFETY NOTICE:**
+
+This system is a **tool to assist** with flight planning decisions. It does NOT replace:
+
+- ✗ Proper weather briefing from qualified sources
+- ✗ Pilot judgment and experience
+- ✗ Official NOTAMs and TFRs
+- ✗ Required preflight procedures and checklists
+- ✗ Compliance with FAA/CAA regulations
+
+**The system provides recommendations, but YOU are responsible for all flight safety decisions.**
+
+### Limitation of Liability
+
+This software is provided "as is" without warranty of any kind. The authors and contributors are not liable for any damages, injuries, or losses resulting from the use of this software. Always verify information from multiple official sources before flight operations.
+
+---
+
+## 📞 Support & Contact
+
+- 🐛 **Bug Reports:** [GitHub Issues](https://github.com/Notgizmo1/drone-dashboard-system/issues)
+- 💬 **Discussions:** [GitHub Discussions](https://github.com/Notgizmo1/drone-dashboard-system/discussions)
+
+---
+
+## 🌟 Star History
+
+If this project helps make your operations safer, please consider giving it a star! ⭐
+
+---
+
+**Built for safer drone operations**
+
+*Developed  | Last Updated: January 23, 2026*
