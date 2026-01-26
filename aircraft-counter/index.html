@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Days Since Last Aircraft Crash</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; height: 100vh; display: flex; overflow: hidden; }
+        .split-container { display: flex; width: 100%; height: 100%; }
+        .left-panel { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; }
+        .right-panel { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; background: rgba(0, 0, 0, 0.2); border-left: 2px solid rgba(255, 255, 255, 0.2); }
+        .title { font-size: 3rem; font-weight: 300; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 3px; opacity: 0.9; text-align: center; }
+        .counter-display { background: rgba(255, 255, 255, 0.1); border: 3px solid rgba(255, 255, 255, 0.3); border-radius: 20px; padding: 50px 60px; margin: 30px 0; backdrop-filter: blur(10px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+        .counter { font-size: 10rem; font-weight: 700; line-height: 1; color: #4ade80; text-shadow: 0 0 20px rgba(74, 222, 128, 0.5); }
+        .unit { font-size: 2.5rem; font-weight: 300; margin-top: 15px; opacity: 0.8; }
+        .details { margin-top: 30px; font-size: 1.6rem; opacity: 0.7; text-align: center; }
+        .timestamp { font-size: 1.2rem; margin-top: 15px; opacity: 0.6; text-align: center; }
+        .image-container { width: 100%; max-width: 700px; margin-bottom: 30px; }
+        .incident-image { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); border: 3px solid rgba(255, 255, 255, 0.3); }
+        .image-caption { text-align: center; font-size: 1.1rem; margin-top: 15px; opacity: 0.6; font-style: italic; }
+        .incident-details { padding: 25px; background: rgba(0, 0, 0, 0.3); border-radius: 10px; max-width: 650px; width: 100%; }
+        .incident-title { font-size: 1.8rem; margin-bottom: 15px; opacity: 0.9; border-bottom: 2px solid rgba(255, 255, 255, 0.2); padding-bottom: 10px; }
+        .incident-info { font-size: 1.3rem; line-height: 1.8; opacity: 0.8; }
+        .incident-info strong { color: #4ade80; }
+    </style>
+</head>
+<body>
+    <div class="split-container">
+        <div class="left-panel">
+            <div class="title">Days Since Last Major Aircraft Crash</div>
+            <div class="counter-display">
+                <div class="counter" id="days">0</div>
+                <div class="unit">DAYS</div>
+            </div>
+            <div class="details"><div id="hours">0 hours, 0 minutes, 0 seconds</div></div>
+            <div class="timestamp">Last updated: <span id="current-time"></span></div>
+        </div>
+        <div class="right-panel">
+            <div class="image-container">
+                <img src="incident-image.jpg" alt="Incident Scene" class="incident-image" id="incident-image">
+                <div class="image-caption" id="image-caption">Image from before the incident</div>
+            </div>
+            <div class="incident-details">
+                <div class="incident-title">Last Recorded Incident</div>
+                <div class="incident-info" id="incident-info">Loading...</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const lastCrashDate = new Date('2024-12-25T00:00:00');
+        const incidentInfo = {
+            date: 'December 25, 2024',
+            location: 'Aktau, Kazakhstan',
+            aircraft: 'Azerbaijan Airlines Flight 8243',
+            registration: '4K-AZ65',
+            description: 'Embraer 190 crashed near Aktau Airport',
+            casualties: '38 fatalities, 29 survivors',
+            imageCaption: 'Aircraft shortly before departure'
+        };
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - lastCrashDate;
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = `${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+            document.getElementById('current-time').textContent = now.toLocaleString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        document.getElementById('incident-info').innerHTML = `<strong>Date:</strong> ${incidentInfo.date}<br><strong>Location:</strong> ${incidentInfo.location}<br><strong>Aircraft:</strong> ${incidentInfo.aircraft}<br><strong>Registration:</strong> ${incidentInfo.registration}<br><strong>Details:</strong> ${incidentInfo.description}<br><strong>Casualties:</strong> ${incidentInfo.casualties}`;
+        document.getElementById('image-caption').textContent = incidentInfo.imageCaption;
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    </script>
+</body>
+</html>
