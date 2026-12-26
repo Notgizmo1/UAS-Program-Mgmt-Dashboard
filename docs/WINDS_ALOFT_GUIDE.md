@@ -1,267 +1,55 @@
-# Winds Aloft Safety Feature - User Guide
+# Winds aloft guide
 
-## Overview
+**Surface calm does not mean calm aloft.** This exists because of a near-accident: 0 kt on the ground, 20 kt at 200 to 400 ft.
 
-After a near-accident incident where surface winds were 0 knots but winds at 200-400ft AGL reached 20 knots, this critical safety feature was added to monitor winds aloft using real pilot reports (PIREPs).
+## Where the screen gets wind above the ground
 
-## What's New
+| Source | What it is | Limit of it |
+|---|---|---|
+| Wind by height panel | Forecast model (Open-Meteo) at 80, 120 and 180 m, shown as 260, 400 and 590 ft | A model estimate, not a measurement |
+| Forecast lines | The same model, 72 hours ahead | Less reliable further out |
+| Pilot reports (PIREPs) | Measured by aircraft within 50 nm, up to 3000 ft, last 90 minutes | Often none at drone heights |
+| Station observations | Measured at the surface at nearby airports | Says nothing about wind above |
 
-### Multi-Airport Weather Display
-- **KNFE** (Fentress NALF) - Primary field
-- **KNTU** (Virginia Beach Oceana NAS) - 15nm northeast
-- **KORF** (Norfolk International) - 20nm northwest
+CAUTION at 15 kt and NO-GO at 20 kt apply to the 260 and 400 ft winds. 590 ft is shown but not counted. No pilot reports does not mean calm.
 
-Shows wind variations across the area to identify localized wind shear.
+## Before flight
 
-### PIREPs - Pilot Reports
-Real-time display of actual winds aloft from aircraft flying in the area.
+1. Read wind by height, not only the surface number.
+2. Compare the stations. Large differences suggest shear or gusts.
+3. Morning can be calm on the ground with wind just above it. Evening can be the same.
+4. Watch flags, smoke and tree tops.
+5. If in doubt, call Flight Service (1-800-WX-BRIEF).
 
-**What PIREPs Show:**
-- Time of observation
-- Altitude (flight level)
-- Wind speed and direction
-- Full raw report text
+## Climb test
 
-**Color Coding:**
-- 🟠 **Orange background** = Low altitude (≤2000ft) - Most relevant for drone ops
-- 🔵 **Blue border** = Standard PIREP
-- 🔴 **Red text** = Wind speed highlighted when extracted
+1. Hover at 50 ft and check control authority.
+2. If stable, climb to 100 ft and check again.
+3. If stable, climb to 200 ft and check again.
+4. Any significant control difficulty: descend.
 
-### Enhanced Warnings
+## Unexpected wind
 
-**Winds Aloft Status:**
-- ✅ **Green box**: Acceptable winds aloft (< 15kt)
-- ⚠️ **Yellow box**: CAUTION - Winds aloft 15-19kt
-- 🛑 **Red box**: NO-GO - Winds aloft ≥20kt
+1. Stop climbing and assess control.
+2. Descend to calmer air.
+3. Land at the nearest safe place. Do not push on to the destination.
+4. Log the height and estimated wind, and brief the team.
 
-**Critical Warning:**
-When NO PIREPs are available, a red warning displays:
-> ⚠ CRITICAL: Surface winds may differ significantly from winds at 200-400ft AGL.
-> Monitor PIREPs and use caution during takeoff/landing.
+## Reading a PIREP
 
-## How to Use Before Each Flight
-
-### Pre-Flight Weather Check
-
-1. **Check Weather Dashboard** (`http://192.168.6.180:8002`)
-
-2. **Look at Surface Winds Across All Airports:**
-   - Are winds consistent across KNFE/KNTU/KORF?
-   - Large variations = possible wind shear or turbulence
-
-3. **Check PIREPs Section:**
-   
-   **SCENARIO A - PIREPs Available:**
-   - Look for LOW ALT markers (orange background)
-   - Check wind speeds at reported altitudes
-   - If any PIREP shows 15+kt below 2000ft → CAUTION
-   - If any PIREP shows 20+kt at any altitude → NO-GO
-
-   **SCENARIO B - No PIREPs Available:**
-   - This is your situation from the incident!
-   - If surface winds are calm (0-5kt) → **USE EXTREME CAUTION**
-   - Winds aloft could be much higher than surface
-   - Consider:
-     - Delaying flight until PIREPs available
-     - Calling Norfolk Tower for wind observations
-     - Test hover at 50ft before climbing higher
-     - Have immediate landing plan ready
-
-4. **Check Flight Schedule Go/No-Go Indicator:**
-   - Now factors in winds aloft data
-   - More conservative than surface-only checks
-
-### During Flight Operations
-
-**If you experience unexpected winds:**
-1. Immediately descend to lower altitude
-2. Note the altitude and estimated wind speed
-3. Land as soon as safely possible
-4. Report conditions to team
-
-**Progressive altitude test:**
-- Hover at 50ft - check control authority
-- If stable, climb to 100ft - recheck
-- If stable, climb to 200ft - recheck
-- Any significant control difficulty → descend immediately
-
-## Understanding PIREPs
-
-### PIREP Format
 Example: `ORF UA /OV KNFE/TM 1425/FL020/TP C172/WV 27025KT`
 
-**Decoded:**
-- `ORF` = Nearest airport to report
-- `UA` = Routine PIREP
-- `/OV KNFE` = Over KNFE
-- `/TM 1425` = Time 1425 UTC (2:25 PM local)
-- `/FL020` = Flight Level 020 (2,000ft MSL)
-- `/TP C172` = Aircraft type Cessna 172
-- `/WV 27025KT` = Winds from 270° at 25 knots
+| Part | Meaning |
+|---|---|
+| `UA` | Routine report (`UUA` is urgent) |
+| `/OV KNFE` | Location |
+| `/TM 1425` | Time, UTC |
+| `/FL020` | 2,000 ft above sea level |
+| `/TP C172` | Aircraft type |
+| `/WV 27025KT` | Wind from 270 degrees at 25 kt |
 
-### Flight Level to AGL Conversion
-- KNFE elevation: 26ft MSL
-- FL010 (1,000ft MSL) = ~970ft AGL
-- FL020 (2,000ft MSL) = ~1,970ft AGL
-- FL030 (3,000ft MSL) = ~2,970ft AGL
+## After flight
 
-**Your critical zone:** 200-500ft AGL = ~FL003-FL005 (very low, rare in PIREPs)
+Record the wind you actually met and how it differed from the screen.
 
-### When PIREPs Aren't Enough
-
-PIREPs typically start at 1,000ft+ MSL. Your critical altitude (200-400ft AGL) often has NO PIREP coverage.
-
-**Additional data sources:**
-1. **Norfolk Tower (KORF)** - 119.3 MHz
-   - Request: "Norfolk Tower, request current winds at pattern altitude"
-   - Pattern altitude: ~1,000ft, but gives indication of wind gradient
-
-2. **Check Multiple Times of Day:**
-   - Morning: Often calm aloft due to stable overnight conditions
-   - Afternoon: Mixing brings surface and aloft winds closer together
-   - Evening: Wind shear increases again as boundary layer stabilizes
-
-3. **Visual Indicators:**
-   - Smoke or steam plumes - watch for bending/shearing
-   - Flags at different heights - compare movement
-   - Tree canopy vs. trunk movement
-   - Birds struggling in certain altitude bands
-
-## Flight Schedule Integration
-
-The flight schedule now has enhanced wind checking:
-
-**Conservative Buffer:**
-- Adds +5kt to forecast winds to account for potential winds aloft
-- Example: 10kt forecast → assumes 15kt possible aloft → triggers CAUTION
-
-**Updated Thresholds:**
-- 13kt surface → CAUTION (was 15kt)
-- 18kt surface → NO-GO (was 20kt)
-- All statuses include "check winds aloft" reminder
-
-## Configuration
-
-### Adjust Wind Limits
-
-Edit `~/weather-dashboard/index.html`:
-
-```javascript
-const SURFACE_WIND_LIMIT = 20;     // Surface NO-GO threshold
-const ALOFT_WIND_CAUTION = 15;     // Winds aloft CAUTION threshold
-const ALOFT_WIND_LIMIT = 20;       // Winds aloft NO-GO threshold
-```
-
-Edit `~/flight-schedule/index.html` (line ~120):
-
-```javascript
-// Conservative buffer for winds aloft
-const estimatedAloftWind = maxWind + 5;  // Add 5kt buffer
-
-if (estimatedAloftWind >= 20 || maxWind >= 18 || hasSnow) {
-    return { status: 'no-go', ... };
-}
-```
-
-### Add More Airports
-
-Edit `~/weather-dashboard/weather-proxy.py`:
-
-```python
-airports = ['KNFE', 'KNTU', 'KORF', 'KPHF']  # Add Hampton
-```
-
-### Adjust PIREP Search Radius
-
-Edit `~/weather-dashboard/weather-proxy.py`:
-
-```python
-# Increase from 50nm to 75nm
-pirep_url = 'https://aviationweather.gov/api/data/pirep?id=KNFE&distance=75&format=json'
-```
-
-## Best Practices
-
-### Before EVERY Flight:
-1. ✅ Check all three airports for wind consistency
-2. ✅ Review PIREPs for low-altitude wind reports
-3. ✅ If no PIREPs + calm surface → **EXTREME CAUTION**
-4. ✅ Consider calling ATC for wind observations
-5. ✅ Brief the crew on wind escape procedures
-
-### During Operations:
-1. ✅ Progressive altitude test (50ft → 100ft → 200ft)
-2. ✅ Always have immediate landing plan
-3. ✅ Monitor aircraft behavior for wind gradient signs
-4. ✅ Don't hesitate to abort climb if conditions unexpected
-
-### After Flight:
-1. ✅ Log actual winds experienced at altitude
-2. ✅ Note any differences from forecast/PIREPs
-3. ✅ Share observations with team
-4. ✅ Update procedures if new patterns discovered
-
-## Troubleshooting
-
-### No PIREPs Showing
-- Check `/tmp/weather-server.log` for errors
-- Verify internet connection
-- Test: `curl http://localhost:8002/api/pireps`
-- PIREPs may be genuinely unavailable (low traffic area/time)
-
-### PIREPs But No Wind Data
-- Not all PIREPs include wind information
-- System shows total PIREPs found vs. wind PIREPs
-- More common during low-traffic periods
-
-### Dashboard Shows Old Data
-- Check timestamp at top
-- Refresh interval: 10 minutes
-- Manual refresh: Press F5
-
-## Emergency Procedures
-
-### Unexpected High Winds Encountered:
-
-1. **Immediately:**
-   - Stop climb
-   - Assess control authority
-   - Begin controlled descent
-
-2. **If Control Difficult:**
-   - Descend aggressively to lower altitude
-   - Accept higher descent rate to get into calmer air
-   - Aim for lowest safe altitude
-
-3. **Once Stable:**
-   - Navigate to nearest safe landing area
-   - Land as soon as safely possible
-   - Do NOT attempt to "power through" to destination
-
-4. **After Landing:**
-   - Log the incident
-   - Update weather dashboard observations
-   - Brief team immediately
-   - Consider updating wind limits if warranted
-
-## Contact Information
-
-**Norfolk Tower (KORF):**
-- Frequency: 119.3 MHz
-- They can provide real-time wind observations
-
-**Oceana Tower (KNTU):**
-- Frequency: 360.9 MHz (UHF) / 118.1 MHz (VHF)
-- Military field, may provide winds on request
-
-**Flight Service:**
-- 1-800-WX-BRIEF
-- Can provide PIREPs and winds aloft briefing
-
-## Remember
-
-**Surface calm ≠ Calm aloft**
-
-This safety feature exists because of a real near-accident. Use it.
-
-When in doubt, don't fly.
+Tower frequencies listed in the [old guide](legacy/WINDS_ALOFT_GUIDE_v1.md) have not been checked. Verify them in the current FAA Chart Supplement before use.

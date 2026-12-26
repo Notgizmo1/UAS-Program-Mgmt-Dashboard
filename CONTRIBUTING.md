@@ -82,14 +82,14 @@ git push origin feature/my-feature
 
 ## Testing
 
-Before submitting, please test:
+For the wall in `ops/`:
 
-1. **Installation** - Fresh install on clean Pi
-2. **All Dashboards** - Verify each dashboard loads
-3. **Rotation** - Ensure rotation works correctly
-4. **Auto-start** - Test reboot and auto-start
-5. **Network Access** - Test from another device
-6. **Schedule Editor** - Add/edit/delete flights
+1. Run `python3 -m unittest discover -s tests` from `ops/`
+2. Open the wall at 1920x1080 and the editor on a phone
+3. Add, edit and delete a flight
+4. On a Pi: install, reboot and confirm the screen starts by itself
+
+Any change to verdict logic needs a test showing that missing or old data does not give GO.
 
 ## Documentation
 
