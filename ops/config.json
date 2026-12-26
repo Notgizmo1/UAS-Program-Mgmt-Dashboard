@@ -1,0 +1,71 @@
+{
+  "server": {"port": 8080, "editor_url": null, "allowed_hosts": []},
+  "site": {"name": "NALF Fentress", "lat": 36.701, "lon": -76.129, "timezone": "America/New_York", "team_name": "UAS Test Team"},
+  "stations": ["KNFE", "KNTU", "KORF", "KCPK", "KNGU"],
+  "taf_stations": ["KNTU", "KORF", "KNGU"],
+  "nws_grid": "AKQ/97,46",
+  "sources": {
+    "metar": {"enabled": true},
+    "taf": {"enabled": true},
+    "pirep": {"enabled": true},
+    "openmeteo": {"enabled": true, "license_confirmed": false},
+    "openmeteo_models": {"enabled": true},
+    "nws_grid": {"enabled": true},
+    "alerts": {"enabled": true},
+    "tfr": {"enabled": true},
+    "kp": {"enabled": true},
+    "hazards": {"enabled": true},
+    "airspace": {"enabled": true},
+    "radar": {"enabled": true}
+  },
+  "limits": {
+    "wind_caution_kt": 15, "wind_nogo_kt": 20,
+    "aloft_caution_kt": 15, "aloft_nogo_kt": 20,
+    "flight_wind_caution_kt": 13, "flight_wind_nogo_kt": 18,
+    "vis_caution_sm": 5, "vis_nogo_sm": 3,
+    "ceiling_caution_ft": 1500, "ceiling_nogo_ft": 900,
+    "precip_prob_caution": 30, "precip_prob_nogo": 70,
+    "precip_caution_mm": 0.1, "precip_nogo_mm": 0.5,
+    "cape_caution": 1000,
+    "temp_caution_low_c": 0, "temp_caution_high_c": 35,
+    "temp_nogo_low_c": -10, "temp_nogo_high_c": 40,
+    "density_alt_caution_ft": 3000,
+    "kp_caution": 5, "kp_nogo": 7,
+    "pirep_max_alt_ft": 3000, "pirep_max_age_min": 90, "pirep_radius_nm": 50,
+    "tfr_near_nm": 5,
+    "tfr_acknowledged": [],
+    "tfr_caution_states": ["VA", "NC"],
+    "hazard_max_base_ft": 3000,
+    "allow_night": false
+  },
+  "authorization": {"reference": "", "expires": ""},
+  "counter": {
+    "title": "Days Since Last Major Aircraft Crash",
+    "incident_date": "2024-12-25",
+    "location": "Aktau, Kazakhstan",
+    "aircraft": "Azerbaijan Airlines Flight 8243",
+    "registration": "4K-AZ65",
+    "description": "Embraer 190 crashed near Aktau Airport",
+    "casualties": "38 fatalities, 29 survivors",
+    "image": "../aircraft-counter/incident-image.jpg",
+    "image_caption": "Aircraft shortly before departure"
+  },
+  "logo": "../flight-schedule/logo.png",
+  "procedures": [
+    {
+      "title": "Progressive altitude test",
+      "lines": ["Hover at 50 ft, check control authority", "Climb to 100 ft, recheck", "Climb to 200 ft, recheck", "Any control difficulty: descend"],
+      "verified": true
+    },
+    {
+      "title": "Weather briefing",
+      "lines": ["1-800-WX-BRIEF (1-800-992-7433)"],
+      "verified": true
+    },
+    {
+      "title": "Tower frequencies",
+      "lines": ["Not yet checked. Enter the frequencies, check them, then set verified to true."],
+      "verified": false
+    }
+  ]
+}

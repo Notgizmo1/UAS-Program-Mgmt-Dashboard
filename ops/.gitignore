@@ -1,0 +1,6 @@
+# runtime files (schedule, caches, forecast log)
+data/
+*.log
+*.tmp
+__pycache__/
+*.pyc
