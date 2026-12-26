@@ -2,6 +2,26 @@
 
 All notable changes to the Drone Dashboard System will be documented in this file.
 
+## [2.0.0] - 2026-12-26
+
+Not yet tested on a Raspberry Pi.
+
+### Added
+- One-screen wall display and one server (`ops/`) in place of three rotating pages
+- Winds at 260, 400 and 590 ft, 72 hour outlook and best flying windows
+- Per-flight assessment, airspace banner, TFRs, weather alerts, radar, Kp
+- Schedule editor shared by all devices, with edit and delete
+- User guide and screenshots
+
+### Fixed
+- Missing or old data could read GO
+- Old observations shown as current
+- Empty pilot-report response treated as an error
+- Retired winds-aloft feed removed from use
+- Flight dates shown a day early
+
+The old folders are unchanged.
+
 ## [1.1.0] - 2026-01-22
 
 ### Added - Winds Aloft Safety Features
