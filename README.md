@@ -20,6 +20,7 @@ A wall screen for a drone test program: can we fly now, when can we fly next, an
 | Flights | Today's and upcoming flights, each judged against the forecast |
 | Alerts | Weather alerts, hazards, TFRs and radar, in rotation |
 | Banner and chips | Airspace restriction, and the age of every data source |
+| Fleet and expiry | Drones ready or down, and anything expired or due (appears once you enter records) |
 
 Missing or out-of-date data never produces GO:
 
@@ -60,6 +61,22 @@ From a phone or computer on the same network, open the address shown at the top 
 ![The schedule editor](docs/images/editor.png)
 
 The editor has no password: anyone on your network can change the schedule.
+
+## Fleet readiness and expiry
+
+Track drones, batteries, pilot certificates and program authorizations. The wall shows only the exceptions, and flags any scheduled flight whose drone is down or whose pilot has something expired on that date.
+
+![The wall with fleet records entered](docs/images/wall-fleet.png)
+
+*Made-up records.*
+
+Set a passcode once on the Pi, from the `ops/` folder:
+
+```
+python3 server.py --set-passcode
+```
+
+Then open `/fleet` (linked from the schedule editor). Records stay in `ops/data/`, which Git ignores: back that folder up. Details: [user guide](docs/USER_GUIDE.md#fleet-and-expiry).
 
 ## Set up before you rely on it
 

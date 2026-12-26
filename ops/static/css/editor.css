@@ -25,3 +25,7 @@ button:disabled { opacity: .5; cursor: default; }
 summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 code { overflow-wrap: anywhere; }
 textarea { margin-bottom: 10px; font-family: monospace; font-size: 16px; }
+a { color: var(--accent); }
+select { width: 100%; min-height: 48px; padding: 10px; font: inherit; color: var(--ink); background: #0a1a2b; border: 1px solid var(--line); border-radius: 4px; }
+.row-item { display: grid; grid-template-columns: 1fr 170px auto; gap: 8px; margin-bottom: 8px; }
+@media (max-width: 480px) { .row-item { grid-template-columns: 1fr; } }

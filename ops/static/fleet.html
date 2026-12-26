@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet and expiry records</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/css/editor.css">
+</head>
+<body>
+<main>
+  <h1>Fleet and expiry</h1>
+  <p><a href="/editor">Flight schedule</a></p>
+  <div id="message" role="status" aria-live="polite" hidden></div>
+
+  <form id="unlock" class="card">
+    <label for="by">Your name (recorded with each change)</label>
+    <input type="text" id="by" maxlength="80" required autocomplete="name">
+    <label for="passcode">Passcode</label>
+    <input type="password" id="passcode" required autocomplete="current-password">
+    <div class="actions"><button type="submit">Unlock</button></div>
+    <p>No passcode yet? On the Pi, in the <code>ops</code> folder, run <code>python3 server.py --set-passcode</code></p>
+  </form>
+
+  <div id="records" hidden>
+    <div id="sections"></div>
+    <details class="card">
+      <summary>Change history</summary>
+      <div id="history"></div>
+    </details>
+    <button type="button" id="lock" class="quiet">Lock</button>
+  </div>
+</main>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/fleet.js"></script>
+</body>
+</html>

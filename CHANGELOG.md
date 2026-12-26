@@ -2,6 +2,14 @@
 
 All notable changes to the Drone Dashboard System will be documented in this file.
 
+## [2.1.0] - 2026-12-26
+
+### Added
+- Fleet readiness and expiry records for drones, batteries, people and program items
+- Records editor at `/fleet`, protected by a passcode, with change history
+- Wall panel showing only exceptions, and readiness flags on scheduled flights
+- Drone and pilot suggestions in the schedule editor
+
 ## [2.0.0] - 2026-12-26
 
 Not yet tested on a Raspberry Pi.

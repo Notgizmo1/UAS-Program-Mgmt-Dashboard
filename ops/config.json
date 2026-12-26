@@ -38,6 +38,7 @@
     "hazard_max_base_ft": 3000,
     "allow_night": false
   },
+  "fleet": {"warn_days": 60, "urgent_days": 30},
   "authorization": {"reference": "", "expires": ""},
   "counter": {
     "title": "Days Since Last Major Aircraft Crash",
