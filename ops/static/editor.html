@@ -10,6 +10,7 @@
 <body>
 <main>
   <h1>Flight schedule</h1>
+  <p><a href="/fleet">Fleet and expiry records</a></p>
   <div id="message" role="status" aria-live="polite" hidden></div>
 
   <div id="legacy" class="card" hidden>
@@ -26,18 +27,21 @@
       <div><label for="endTime">End</label><input type="time" id="endTime"></div>
     </div>
     <label for="drone">Drone</label>
-    <input type="text" id="drone" maxlength="120" required>
+    <input type="text" id="drone" list="drone-names" maxlength="120" required>
     <label for="mission">Mission</label>
     <input type="text" id="mission" maxlength="120" required>
     <label for="pilot">Pilot</label>
-    <input type="text" id="pilot" maxlength="120" required>
+    <input type="text" id="pilot" list="people-names" maxlength="120" required>
     <label for="observer">Observer (optional)</label>
-    <input type="text" id="observer" maxlength="120">
+    <input type="text" id="observer" list="people-names" maxlength="120">
     <div class="actions">
       <button type="submit" id="save">Add flight</button>
       <button type="button" id="cancel" class="quiet" hidden>Cancel edit</button>
     </div>
   </form>
+
+  <datalist id="drone-names"></datalist>
+  <datalist id="people-names"></datalist>
 
   <section>
     <h2>Scheduled flights</h2>

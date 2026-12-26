@@ -59,6 +59,10 @@ The screen is a planning aid. The verdict is weather only. It is not airspace au
 
 Change `nws_grid` and the stations if you move the site. The radar image is the NWS Wakefield (KAKQ) loop.
 
+## Fleet records
+
+`python3 server.py --set-passcode` sets the passcode for `/fleet`. Without one, records cannot be read or edited. Records, history and the salted passcode hash are in `data/` (`fleet.json`, `passcode.json`). Five wrong tries lock that computer out for a minute. `fleet.warn_days` and `fleet.urgent_days` in `config.json` set the warning periods.
+
 ## Data sources
 
 Aviation Weather Center (METAR, TAF, PIREP, G-AIRMET, SIGMET), Open-Meteo (model winds), National Weather Service (grid forecast, alerts, radar), Space Weather Prediction Center (Kp), FAA (TFRs, UAS facility map, national security restrictions). Fetched data is cached in `data/cache/`. Each source shows its age; stale data never supports GO.
@@ -73,4 +77,4 @@ Aviation Weather Center (METAR, TAF, PIREP, G-AIRMET, SIGMET), Open-Meteo (model
 
 ## Security
 
-The editor has no password: anyone on the same network can change the schedule. Keep the Pi on a trusted network and do not forward its port to the internet.
+The schedule editor has no password: anyone on the same network can change the schedule. Fleet records need the passcode. Keep the Pi on a trusted network and do not forward its port to the internet.

@@ -72,6 +72,55 @@ Open the address at the top left of the wall on any device on the same network.
 
 A flight without times, or beyond the forecast range, shows NO DATA.
 
+## Fleet and expiry
+
+This is about whether the aircraft and people are ready. It never changes the weather verdict.
+
+![The wall with fleet records](images/wall-fleet.png)
+
+### Setting it up
+
+1. On the Pi, in the `ops` folder: `python3 server.py --set-passcode` (6 characters or more). Run it again to change or reset it.
+2. Open the schedule editor and follow **Fleet and expiry records**.
+3. Enter your name and the passcode.
+4. Add drones, batteries, people and program items.
+
+Use the same drone and pilot names on the schedule as in the records. The schedule editor suggests them as you type. Capital letters and extra spaces do not matter, but spelling does.
+
+![The records editor](images/fleet-editor.jpg)
+
+### On the wall
+
+The panel appears once there is at least one record.
+
+| Tag | Meaning |
+|---|---|
+| EXPIRED | Past its date |
+| DOWN | Drone marked down, or battery damaged |
+| URGENT | 30 days or less, or maintenance overdue |
+| LIMITED | Drone marked limited, or battery at its cycle limit |
+| SOON | 60 days or less |
+| ? | No date recorded |
+
+Change the 60 and 30 days under `fleet` in `ops/config.json`. People appear as initials.
+
+### On a flight
+
+| Flag | Meaning |
+|---|---|
+| DO NOT FLY | Drone down, or registration, certificate, program item or airspace authorization expired on the flight date. It replaces the weather badge, and the weather is written beside it |
+| CHECK | Drone limited, or maintenance due before the flight |
+| NOT CONFIRMED | Drone, pilot or observer not in the records, a person with no certificates, or a date missing |
+
+No flag means nothing recorded stands in the way. It only knows what has been entered.
+
+### Keep in mind
+
+- Anyone who knows the passcode can edit. The name in the history is whatever was typed.
+- The passcode travels unencrypted on your network, so do not reuse an important password.
+- Records are in `ops/data/fleet.json`. Back it up, and never copy it into the public repository.
+- If the panel says the records were damaged, copy your backup to `ops/data/fleet.json` and restart the service.
+
 ## Problems
 
 | What you see | What to do |

@@ -148,6 +148,14 @@
     }
   }
 
+  // Pick lists from the fleet records. Typing a new name still works.
+  api('GET', '/api/fleet/options').then(function (data) {
+    [['drone-names', data.drones], ['people-names', data.people]].forEach(function (pair) {
+      var list = clear($(pair[0]));
+      (pair[1] || []).forEach(function (name) { var o = el('option'); o.value = name; list.appendChild(o); });
+    });
+  }).catch(function () { /* the schedule works without them */ });
+
   reset();
   load(true);
   setInterval(function () { if (!busy) load(revision === null); }, 10000);

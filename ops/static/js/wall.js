@@ -82,7 +82,7 @@
     try {
       tz = O.zone(state.site && state.site.timezone, state.clock && state.clock.utc_offset_min);
       renderHeader(); renderBanner(); renderVerdict(); renderAloft(); renderStations();
-      renderOutlook(); renderWindows(); renderFlights(); buildSlides(); renderSlide(); renderCounter(); renderFooter();
+      renderOutlook(); renderWindows(); renderFleet(); renderFlights(); buildSlides(); renderSlide(); renderCounter(); renderFooter();
       $('sample-flag').hidden = !SAMPLE;
       document.body.classList.toggle('sample', SAMPLE);
       renderBroken = false;
@@ -417,6 +417,39 @@
     }
   }
 
+  /* ---------- fleet readiness: exceptions only ---------- */
+  function fleetOn() { return !!(state.fleet && state.fleet.setup); }
+  var FLEET_TAG = { expired: 'EXPIRED', down: 'DOWN', urgent: 'URGENT', limited: 'LIMITED', soon: 'SOON', unknown: '?' };
+  function renderFleet() {
+    var box = clear($('fleet'));
+    var f = state.fleet || {};
+    $('fleet').hidden = !fleetOn();
+    $('bottom-row').classList.toggle('with-fleet', fleetOn());
+    if (!fleetOn()) return;
+    add(box, add(el('div', 'title'), el('span', null, 'Fleet and expiry')));
+    if (f.error) {
+      add(box, add(el('div', 'alarm'), el('b', null, 'NOT CHECKED'), el('span', null, f.error)));
+      return;
+    }
+    var d = f.drones || {}, bat = f.batteries || {}, items = f.items || [];
+    var counts = [d.ready + ' ready'];
+    if (d.limited) counts.push(d.limited + ' limited');
+    if (d.down) counts.push(d.down + ' down');
+    if (d.unconfirmed) counts.push(d.unconfirmed + ' not confirmed');
+    add(box, el('div', 'fleet-count', 'Drones: ' + counts.join(', ')));
+    var sub2 = 'Batteries: ' + (bat.in_service || 0) + ' in service';
+    if (bat.damaged) sub2 += ', ' + bat.damaged + ' damaged';
+    if (bat.over_limit) sub2 += ', ' + bat.over_limit + ' at limit';
+    if (f.not_recorded) sub2 += '. ' + f.not_recorded + ' dates not recorded';
+    add(box, el('div', 'fleet-sub', sub2));
+    var room = items.length > 4 ? 3 : 4;
+    items.slice(0, room).forEach(function (i) {
+      add(box, add(el('div', 'fleet-item ' + i.level), el('b', null, FLEET_TAG[i.level] || '?'), el('span', null, i.text)));
+    });
+    if (items.length > room) add(box, el('div', 'fleet-more', '+' + (items.length - room) + ' more in the fleet editor'));
+    if (!items.length) add(box, el('div', 'fleet-more', f.not_recorded ? 'Nothing due among recorded dates' : 'Nothing down or due'));
+  }
+
   /* ---------- flights ---------- */
   function renderFlights() {
     var box = clear($('flights'));
@@ -432,15 +465,31 @@
     }
     if (!list.length) { add(box, el('div', 'empty', 'No flights scheduled')); return; }
     list.slice(flightPage * 2, flightPage * 2 + 2).forEach(function (f) {
-      var row = el('div', 'flight');
-      var b = f.status === 'ENDED' ? el('span', 'badge ended', 'Ended') : badge(f.verdict || 'UNKNOWN');
+      var ready = f.readiness;
+      var flagged = !!ready && ready.level !== 'ok' && f.status !== 'ENDED';
+      var blocked = flagged && ready.level === 'blocked';
+      var row = el('div', 'flight' + (flagged ? ' flagged' : ''));
+      var b = f.status === 'ENDED' ? el('span', 'badge ended', 'Ended') :
+        blocked ? el('span', 'badge v-nogo', 'DO NOT FLY') : badge(f.verdict || 'UNKNOWN');
       var when = (f.date === today ? 'Today' : O.dayName(f.date)) + ' ' + (f.startTime || '?') + '-' + (f.endTime || '?');
       var l1 = add(el('div', 'flight-l1'), el('b', null, when), el('span', null, f.drone || ''));
       var crew = (f.pilot || 'no pilot') + ' / ' + (f.observer || 'no obs.');
       var why = f.status === 'ENDED' || f.verdict === 'GO' ? '' : (f.summary || (f.reasons && f.reasons[0] && f.reasons[0].text) || '');
-      var l3 = add(el('div', 'flight-l3'), why ? el('b', null, why) : null, el('span', null, f.mission || ''));
-      add(row, b, add(el('div'), l1, el('div', 'flight-l2', crew), l3));
-      row.firstChild.nextSibling.style.minWidth = '0';
+      // The badge shows the fleet block, so say what the weather is in words.
+      if (blocked) why = 'Weather ' + O.verdict(f.verdict).short + (why ? ': ' + why : '');
+      var text = add(el('div'), l1, el('div', 'flight-l2', crew));
+      if (flagged) {
+        var word = { blocked: 'DO NOT FLY', check: 'CHECK' }[ready.level] || 'NOT CONFIRMED';
+        var first = (ready.flags && ready.flags[0] && ready.flags[0].text) || '';
+        var more = ready.flags && ready.flags.length > 1 ? ' +' + (ready.flags.length - 1) : '';
+        text.appendChild(add(el('div', 'flight-ready'), el('span', 'ready-tag ' + ready.level, (blocked ? '' : word + ': ') + first + more)));
+      }
+      var l3 = el('div', 'flight-l3');
+      if (why) l3.appendChild(el('b', null, why));
+      if (!flagged) l3.appendChild(el('span', null, f.mission || ''));
+      text.appendChild(l3);
+      text.style.minWidth = '0';
+      add(row, b, text);
       box.appendChild(row);
     });
   }
@@ -486,7 +535,7 @@
       var advisory = t.manual_check && t.state && counted.indexOf(String(t.state).toUpperCase()) < 0;
       warn.push(item('TFR ' + (t.id || '') + ' ' + (t.type || '') + ': ' + (advisory ? t.state + ' advisory, not in verdict, check NOTAM, ' : t.manual_check ? 'check NOTAM, ' : num(t.distance_nm) ? O.round(t.distance_nm) + ' nm, ' : '') + (t.description || '')));
     });
-    chunk(warn, 3).forEach(function (part) {
+    chunk(warn, fleetOn() ? 2 : 3).forEach(function (part) {
       out.push({ title: 'Alerts, hazards, TFRs', note: ageNote('alerts'), body: function (b) { part.forEach(function (n) { b.appendChild(n.cloneNode(true)); }); } });
     });
 
@@ -572,8 +621,11 @@
     var c = state.counter;
     if (!c || ms(c.since_utc) === null) { add(box, el('div', 'empty', 'Day counter not set')); return; }
     var date = String(c.date_text || '').replace(/^(\w{3})\w*/, '$1');
-    add(box, el('div', 'c-title', c.title), el('div', 'c-days'), el('div', 'c-hms'),
-      el('div', 'c-line', [date, c.location].filter(Boolean).join(', ')), el('div', 'c-line', c.aircraft), el('div', 'c-line', c.casualties));
+    add(box, el('div', 'c-title', c.title), el('div', 'c-days'), el('div', 'c-hms'));
+    // With the fleet panel on screen this tile is narrow; the details stay in the rotating panel.
+    if (!fleetOn()) {
+      add(box, el('div', 'c-line', [date, c.location].filter(Boolean).join(', ')), el('div', 'c-line', c.aircraft), el('div', 'c-line', c.casualties));
+    }
     tickCounter();
   }
   function tickCounter() {
@@ -582,7 +634,7 @@
     if (!c || !days) return;
     var s = Math.max(0, Math.floor((serverNow() - ms(c.since_utc)) / 1000));
     days.textContent = Math.floor(s / 86400);
-    box.querySelector('.c-hms').textContent = 'days  ' + O.pad(Math.floor(s / 3600) % 24) + 'h ' + O.pad(Math.floor(s / 60) % 60) + 'm ' + O.pad(s % 60) + 's';
+    box.querySelector('.c-hms').textContent = fleetOn() ? 'days' : 'days  ' + O.pad(Math.floor(s / 3600) % 24) + 'h ' + O.pad(Math.floor(s / 60) % 60) + 'm ' + O.pad(s % 60) + 's';
   }
   function renderFooter() {
     $('footer').textContent = (state.attribution || []).join('.   ').replace(/\.\./g, '.') +

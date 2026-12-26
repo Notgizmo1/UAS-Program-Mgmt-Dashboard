@@ -118,6 +118,25 @@ body.sample #banner { padding-left: 300px; }
 .alarm b { display: block; font-size: 56px; }
 .alarm span { font-size: 28px; }
 
+/* fleet readiness */
+#bottom-row.with-fleet { grid-template-columns: 790px 540px 1fr 230px; }
+.fleet-count { font-size: 32px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fleet-sub { font-size: 24px; color: var(--muted); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+.fleet-item { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); height: 38px; font-size: 25px; white-space: nowrap; }
+.fleet-item b { flex: none; width: 108px; text-align: center; font-size: 21px; line-height: 28px; border: 2px solid var(--line); }
+.fleet-item span { overflow: hidden; text-overflow: ellipsis; }
+.fleet-item.expired b, .fleet-item.down b { background: var(--nogo); border-color: var(--nogo); color: #fff; }
+.fleet-item.urgent b, .fleet-item.limited b, .fleet-item.soon b { background: var(--caution); border-color: var(--caution); color: #1c1300; }
+.fleet-more { font-size: 24px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3px; }
+#fleet .alarm { padding: 10px 14px; }
+#fleet .alarm b { font-size: 40px; }
+.flight.flagged .flight-l1, .flight.flagged .flight-l2, .flight.flagged .flight-l3, .flight-ready { font-size: 23px; line-height: 25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ready-tag { font-weight: 700; padding: 0 6px; margin-right: 12px; border: 2px dashed var(--muted); color: var(--ink); font-size: 23px; }
+.ready-tag.blocked { background: var(--nogo); border: 2px solid var(--nogo); color: #fff; }
+.ready-tag.check { background: var(--caution); border: 2px solid var(--caution); color: #1c1300; }
+.with-fleet .item { font-size: 23px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.with-fleet #counter { display: flex; flex-direction: column; justify-content: center; }
+
 /* rotating panel */
 .slide-body { height: 202px; overflow: hidden; }
 /* Cropped to the band around the site (east-southeast of the radar, a little below centre). */

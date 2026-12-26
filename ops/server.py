@@ -1,5 +1,6 @@
 """Ops wall server: wall page, editor and API. Python 3.9+ standard library only."""
 import argparse
+import getpass
 import ipaddress
 import json
 import os
@@ -11,6 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
+import fleet
 import schedule_store
 import sources
 
@@ -75,6 +77,8 @@ class App:
         self.manager = manager or sources.SourceManager(config, data_dir)
         self.store = store or schedule_store.ScheduleStore(
             os.path.join(data_dir, "schedule.json"), legacy_schedule())
+        self.fleet = fleet.FleetStore(os.path.join(data_dir, "fleet.json"))
+        self.passcode = fleet.Passcode(os.path.join(data_dir, "passcode.json"))
         self.assess = assess_module or assess
         self.verify = verify_module or verify
         self.static_dir = os.path.realpath(static_dir or os.path.join(OPS_DIR, "static"))
@@ -245,7 +249,39 @@ class App:
             "attribution": self._attribution(),
         }
         state.update(result)
+        self._add_fleet(state, now, tz, clock["ok"])
         return state
+
+    def _add_fleet(self, state, now, tz, clock_ok):
+        """Readiness sits beside the weather verdict and never changes it."""
+        data = self.fleet.snapshot()
+        error = self.fleet.error
+        if not error and not clock_ok:
+            error = "Clock not verified, expiry dates cannot be checked"
+        setup = bool(error) or fleet.is_set_up(data)
+        block = {"setup": setup, "error": error}
+        if setup and not error:
+            limits = self.config.get("fleet") or {}
+            try:
+                block.update(fleet.summary(
+                    data, now.astimezone(tz or timezone.utc).date(),
+                    int(limits.get("warn_days", fleet.WARN_DAYS)),
+                    int(limits.get("urgent_days", fleet.URGENT_DAYS)),
+                    self.config.get("authorization")))
+            except Exception:
+                traceback.print_exc()
+                error = block["error"] = "Fleet records could not be checked"
+        state["fleet"] = block
+        flights = []
+        for flight in state["flights"]:
+            if error:
+                ready = {"level": "unknown", "flags": [{"level": "unknown", "text": error}]}
+            elif setup:
+                ready = fleet.flight_readiness(data, flight, self.config.get("authorization"))
+            else:
+                ready = None
+            flights.append(dict(flight, readiness=ready))
+        state["flights"] = flights
 
     def _pireps(self, payload, now):
         out = []
@@ -494,6 +530,19 @@ class Handler(BaseHTTPRequestHandler):
             if app.store.error:
                 body["error"] = app.store.error
             return self.reply_json(200, body)
+        if path == "/api/fleet/options":
+            if not app.host_allowed(self.headers.get("Host", "")):
+                return self.fail(403, "unrecognised host name; add it to server.allowed_hosts")
+            data = app.fleet.snapshot()
+            return self.reply_json(200, {
+                "drones": [d["name"] for d in data["drones"]],
+                "people": [p["name"] for p in data["people"]]})
+        if path == "/api/fleet":
+            if not self.authorised():
+                return
+            body = app.fleet.snapshot()
+            body["error"] = app.fleet.error
+            return self.reply_json(200, body)
         if path == "/api/radar.gif":
             data = app.radar(app.clock())
             return self.reply(200, data, "image/gif") if data else self.fail(404, "not found")
@@ -506,6 +555,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.static("wall.html")
         if path == "/editor":
             return self.static("editor.html")
+        if path == "/fleet":
+            return self.static("fleet.html")
         if path.startswith("/static/"):
             return self.static(path[len("/static/"):])
         return self.fail(404, "not found")
@@ -523,6 +574,59 @@ class Handler(BaseHTTPRequestHandler):
         with open(full, "rb") as handle:
             body = handle.read()
         self.reply(200, body, kind)
+
+    # -- fleet
+
+    def authorised(self):
+        """Check host and passcode. Replies itself on refusal; any body is already read."""
+        if not self.app.host_allowed(self.headers.get("Host", "")):
+            self.fail(403, "unrecognised host name; add it to server.allowed_hosts")
+            return False
+        given = self.headers.get("X-Fleet-Passcode") or ""
+        try:
+            given = unquote(given, errors="strict")
+        except UnicodeError:
+            given = ""
+        result = self.app.passcode.check(given, self.client_address[0])
+        if result == "ok":
+            return True
+        status, message = {
+            "unset": (503, "no passcode set. On the Pi run: python3 server.py --set-passcode"),
+            "locked": (429, "too many wrong tries, wait a minute"),
+        }.get(result, (401, "wrong passcode"))
+        self.fail(status, message)
+        return False
+
+    def route_fleet(self, path, body):
+        parts = path[len("/api/fleet/"):].split("/")
+        kind = parts[0]
+        ident = unquote(parts[1]) if len(parts) == 2 else None
+        store, method = self.app.fleet, self.command
+        when = sources.iso(self.app.clock())
+        try:
+            if len(parts) <= 2 and isinstance(body, dict):
+                if method == "POST" and ident is None:
+                    record = store.save(kind, body.get("record"), body.get("by"), when)
+                    return self.reply_json(201, {"record": record})
+                if method == "PUT" and ident:
+                    record = store.save(kind, body.get("record"), body.get("by"), when, ident,
+                                        body.get("version"))
+                    return self.reply_json(200, {"record": record})
+                if method == "DELETE" and ident:
+                    store.delete(kind, ident, body.get("by"), when, body.get("version"))
+                    return self.reply_json(200, {})
+        except ValueError as err:
+            return self.fail(400, str(err))
+        except KeyError:
+            return self.fail(404, "no such record")
+        except fleet.FleetConflict as err:
+            return self.fail(409, str(err))
+        except fleet.FleetUnavailable as err:
+            return self.fail(503, str(err))
+        except OSError:
+            traceback.print_exc()
+            return self.fail(500, "could not save the records")
+        return self.fail(404, "not found")
 
     # -- writes
 
@@ -562,6 +666,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         body = wrapped[0]
         path = urlsplit(self.path).path
+        if path.startswith("/api/fleet/"):
+            if self.authorised():
+                self.route_fleet(path, body)
+            return
         store = self.app.store
         method = self.command
         ident = None
@@ -617,7 +725,19 @@ def main(argv=None):
     parser.add_argument("--data", default=os.path.join(OPS_DIR, "data"))
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int)
+    parser.add_argument("--set-passcode", action="store_true",
+                        help="set the passcode for fleet records, then exit")
     args = parser.parse_args(argv)
+    if args.set_passcode:
+        first = getpass.getpass("New fleet passcode (6 or more characters): ")
+        if getpass.getpass("Type it again: ") != first:
+            raise SystemExit("The two did not match. Nothing changed.")
+        try:
+            fleet.Passcode(os.path.join(args.data, "passcode.json")).set(first)
+        except ValueError as err:
+            raise SystemExit(str(err))
+        print("Passcode set.")
+        return
     config = load_config(args.config)
     if args.port:
         config.setdefault("server", {})["port"] = args.port
