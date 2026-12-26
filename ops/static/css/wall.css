@@ -1,0 +1,154 @@
+/* Flight line board: solid signal blocks, slate panels, condensed signage type. Designed on a 1920x1080 stage and scaled. */
+:root {
+  --bg: #07131f;
+  --panel: #12263a;
+  --line: #2c4763;
+  --ink: #f4f8fb;
+  --muted: #b3c6d8;
+  --go: #2fc274;
+  --caution: #ffbf1f;
+  --nogo: #d92632;
+  --unknown: #5d6b80;
+  --gust: #3d8fe0;
+  --aloft: #d55181;
+  --font: "Bahnschrift", "Roboto Condensed", "DejaVu Sans Condensed", "Liberation Sans Narrow", "Arial Narrow", sans-serif;
+  --mono: "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); font-variant-numeric: tabular-nums; }
+body { cursor: none; }
+[hidden] { display: none !important; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  display: grid; grid-template-rows: 80px 56px 362px 292px 254px 20px; row-gap: 3px;
+  transform-origin: center center;
+}
+#panels { display: contents; }
+.panel { background: var(--panel); overflow: hidden; position: relative; min-width: 0; min-height: 0; padding: 8px 14px; }
+.title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 26px; font-weight: 600; color: var(--muted); height: 32px; white-space: nowrap; }
+.title small { font-size: 22px; font-weight: 400; }
+.title small.old { color: var(--caution); font-weight: 700; }
+.empty { font-size: 32px; color: var(--muted); padding: 24px 0; }
+.icon { display: block; flex: none; }
+
+/* header */
+#header { display: grid; grid-template-columns: 370px 400px 1fr; align-items: center; column-gap: 12px; padding: 0 14px; }
+#brand { display: flex; align-items: center; gap: 12px; min-width: 0; white-space: nowrap; }
+#logo { height: 64px; width: 64px; object-fit: contain; }
+#team { font-size: 36px; font-weight: 700; line-height: 1.1; }
+#editor-url { font-size: 24px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; max-width: 390px; }
+#clock { font-size: 44px; font-weight: 700; line-height: 1.05; white-space: nowrap; }
+#clock span { font-size: 30px; font-weight: 400; color: var(--muted); margin-left: 14px; }
+#sun { font-size: 24px; color: var(--muted); white-space: nowrap; }
+#chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.chip { font-size: 24px; line-height: 34px; height: 36px; padding: 0 4px; white-space: nowrap; overflow: hidden; border: 1px solid var(--line); display: flex; justify-content: space-between; gap: 4px; }
+.chip.bad { background: var(--caution); border-color: var(--caution); color: #16110a; font-weight: 700; }
+.chip.bad.required { background: var(--nogo); border-color: var(--nogo); color: #fff; }
+.chip.off { border-style: dashed; color: var(--muted); }
+
+/* airspace banner */
+#banner { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 30px; font-weight: 700; padding: 0 16px; line-height: 1.05; text-align: center; overflow: hidden; }
+body.sample #banner { padding-left: 300px; }
+#banner.red { background: #7e0f1a; box-shadow: inset 0 0 0 3px #ff6b74; }
+#banner.amber { background: #5c4100; box-shadow: inset 0 0 0 3px var(--caution); }
+
+/* now row */
+#now-row { display: grid; grid-template-columns: 620px 640px 1fr; column-gap: 4px; min-height: 0; }
+#outlook-row { display: grid; grid-template-columns: 1320px 1fr; column-gap: 4px; min-height: 0; }
+#bottom-row { display: grid; grid-template-columns: 900px 1fr 380px; column-gap: 4px; min-height: 0; }
+
+#verdict { padding: 8px 20px; display: flex; flex-direction: column; }
+.v-go { background: var(--go) !important; color: #03200f; }
+.v-caution { background: var(--caution) !important; color: #1c1300; }
+.v-nogo { background: var(--nogo) !important; color: #fff; }
+.v-unknown { background: repeating-linear-gradient(135deg, #4a576b 0 18px, #3a4558 18px 36px) !important; color: #fff; }
+.v-head { display: flex; align-items: center; gap: 16px; font-size: 52px; font-weight: 700; line-height: 1; height: 56px; }
+.v-word { font-size: 138px; font-weight: 700; line-height: .98; white-space: nowrap; transform-origin: left center; align-self: flex-start; flex: none; }
+.v-reasons { flex: 1; min-height: 0; overflow: hidden; border-top: 3px solid currentColor; padding-top: 4px; }
+.v-reason { display: flex; gap: 10px; align-items: flex-start; font-size: 30px; font-weight: 600; line-height: 1.12; margin-bottom: 2px; }
+.v-reason .icon { margin-top: 2px; }
+.v-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 24px; font-weight: 600; white-space: nowrap; flex: none; }
+
+/* wind by height */
+#aloft svg { display: block; width: 100%; height: 252px; }
+.note { font-size: 24px; line-height: 1.15; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* stations */
+.station { border-top: 1px solid var(--line); padding: 3px 0; }
+.station-top { display: flex; justify-content: space-between; font-size: 24px; color: var(--muted); white-space: nowrap; }
+.station-top b { color: var(--ink); }
+.station-main { display: flex; justify-content: space-between; gap: 10px; font-size: 34px; font-weight: 600; white-space: nowrap; line-height: 1.15; }
+.station.stale .station-main { font-size: 28px; color: var(--caution); }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 14px; border-top: 1px solid var(--line); font-size: 24px; line-height: 1.2; white-space: nowrap; }
+.facts div { display: flex; justify-content: space-between; }
+.facts span { color: var(--muted); }
+.reminder { font-size: 24px; font-weight: 700; color: var(--caution); border-top: 1px solid var(--line); padding-top: 2px; margin-top: 2px; line-height: 1.15; }
+
+/* outlook */
+#outlook svg { display: block; width: 100%; height: 244px; }
+.legend { display: flex; gap: 20px; font-size: 24px; font-weight: 400; align-items: center; }
+.legend span { display: flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; width: 28px; height: 0; border-top: 5px solid var(--gust); }
+.legend i.aloft { border-top: 5px dashed var(--aloft); }
+.legend i.rain { height: 16px; width: 14px; border: 0; background: #7fb4d9; }
+.legend i.night { height: 18px; width: 24px; border: 1px solid var(--muted); background: #050c14; }
+.tick { font: 24px var(--font); fill: var(--muted); }
+.tick.strong { fill: var(--ink); font-weight: 700; }
+.run-text { font: 700 24px var(--font); }
+
+/* best windows */
+.day { border-top: 1px solid var(--line); padding: 3px 0; height: 82px; overflow: hidden; }
+.day-head { display: flex; justify-content: space-between; font-size: 24px; color: var(--muted); white-space: nowrap; }
+.win-main { display: flex; align-items: center; gap: 10px; font-size: 40px; margin-top: 4px; font-weight: 700; white-space: nowrap; line-height: 1.1; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; font-size: 26px; font-weight: 700; white-space: nowrap; }
+.win-sub { font-size: 24px; color: var(--muted); white-space: nowrap; }
+.win-none { font-size: 30px; font-weight: 600; padding-top: 4px; }
+
+/* flights */
+.flight { display: grid; grid-template-columns: 170px 1fr; column-gap: 12px; border-top: 1px solid var(--line); height: 102px; align-items: center; }
+.flight .badge { justify-content: center; height: 56px; font-size: 28px; }
+.flight .badge.ended { border: 2px solid var(--line); color: var(--muted); }
+.flight-l1, .flight-l2, .flight-l3 { font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+.flight-l1 b { margin-right: 16px; }
+.flight-l2 { color: var(--muted); }
+.flight-l3 b { font-weight: 600; margin-right: 16px; }
+.flight-l3 span { color: var(--muted); }
+.alarm { background: var(--nogo); color: #fff; padding: 20px; margin-top: 8px; }
+.alarm b { display: block; font-size: 56px; }
+.alarm span { font-size: 28px; }
+
+/* rotating panel */
+.slide-body { height: 202px; overflow: hidden; }
+/* Cropped to the band around the site (east-southeast of the radar, a little below centre). */
+.slide-body img.radar { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 57%; background: #000; }
+.raw { font-family: var(--mono); font-size: 24px; line-height: 1.22; white-space: pre-wrap; overflow-wrap: anywhere; }
+.item { font-size: 26px; line-height: 1.18; border-top: 1px solid var(--line); padding: 3px 0; }
+.item.hot { color: var(--caution); font-weight: 700; }
+.tag { background: var(--caution); color: #1c1300; font-weight: 700; padding: 0 6px; margin-right: 8px; }
+.incident { display: flex; gap: 14px; font-size: 26px; line-height: 1.25; }
+.incident img { width: 240px; height: 190px; object-fit: cover; flex: none; }
+
+/* day counter */
+#counter { text-align: center; padding: 6px 8px; }
+.c-title { font-size: 24px; line-height: 1.1; color: var(--muted); }
+.c-days { font-size: 90px; font-weight: 700; line-height: .95; }
+.c-hms { font-size: 26px; line-height: 1.1; }
+.c-line { font-size: 24px; line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#footer { font-size: 17px; line-height: 20px; color: var(--muted); padding: 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sample-flag { position: absolute; left: 8px; top: 92px; background: #fff; color: #b00020; font-size: 24px; font-weight: 700; padding: 2px 10px; z-index: 5; }
+
+/* stale or failed: grey everything behind the warning */
+body.dead #stage { filter: grayscale(1) brightness(.35); }
+#blackout { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 20; background: rgba(3, 8, 14, .82); }
+body:not(.dead) #blackout { display: none; }
+.blackout-box { text-align: center; padding: 4vh 5vw; max-width: 92vw; border: 1vh solid #fff; background: #1b2433; }
+.blackout-word { font-size: 17vh; font-weight: 700; line-height: 1; }
+#blackout-why { font-size: 4.4vh; margin-top: 2vh; }
+.blackout-act { font-size: 4.4vh; font-weight: 700; margin-top: 2vh; color: var(--caution); }
+#blackout-since { font-size: 3vh; margin-top: 2vh; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  #stage { transition: translate 2s linear; }
+}

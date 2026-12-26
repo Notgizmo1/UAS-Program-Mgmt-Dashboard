@@ -1,0 +1,6246 @@
+{
+ "schema": 2,
+ "generated_at": "2026-12-26T18:55:00Z",
+ "clock": {
+  "ok": true,
+  "utc_offset_min": -300,
+  "note": null
+ },
+ "site": {
+  "name": "NALF Fentress",
+  "lat": 36.701,
+  "lon": -76.129,
+  "timezone": "America/New_York",
+  "team_name": "UAS Test Team"
+ },
+ "limits": {"wind_caution_kt": 15, "wind_nogo_kt": 20, "aloft_caution_kt": 15, "aloft_nogo_kt": 20, "flight_wind_caution_kt": 13, "flight_wind_nogo_kt": 18, "vis_caution_sm": 5, "vis_nogo_sm": 3, "ceiling_caution_ft": 1500, "ceiling_nogo_ft": 900, "precip_prob_caution": 30, "precip_prob_nogo": 70, "precip_caution_mm": 0.1, "precip_nogo_mm": 0.5, "cape_caution": 1000, "temp_caution_low_c": 0, "temp_caution_high_c": 35, "temp_nogo_low_c": -10, "temp_nogo_high_c": 40, "density_alt_caution_ft": 3000, "kp_caution": 5, "kp_nogo": 7, "pirep_max_alt_ft": 3000, "pirep_max_age_min": 90, "pirep_radius_nm": 50, "tfr_near_nm": 5, "tfr_acknowledged": [], "allow_night": false},
+  "sources": {
+  "metar": {
+   "label": "METAR",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:52:00Z",
+   "data_time": "2026-12-26T17:56:00Z",
+   "age_s": 3540,
+   "max_age_s": 4500,
+   "max_fetch_age_s": 900,
+   "error": null
+  },
+  "taf": {
+   "label": "TAF",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:45:00Z",
+   "data_time": "2026-12-26T14:00:00Z",
+   "age_s": 17700,
+   "max_age_s": 32400,
+   "max_fetch_age_s": 3600,
+   "error": null
+  },
+  "pirep": {
+   "label": "PIREP",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:52:00Z",
+   "data_time": "2026-12-26T18:52:00Z",
+   "age_s": 180,
+   "max_age_s": 1800,
+   "max_fetch_age_s": 1800,
+   "error": null
+  },
+  "openmeteo": {
+   "label": "Open-Meteo",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:30:00Z",
+   "data_time": "2026-12-26T17:00:00Z",
+   "age_s": 6900,
+   "max_age_s": 18000,
+   "max_fetch_age_s": 7200,
+   "error": null
+  },
+  "openmeteo_models": {
+   "label": "Model spread",
+   "required": false,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:05:00Z",
+   "data_time": "2026-12-26T18:05:00Z",
+   "age_s": 3000,
+   "max_age_s": 18000,
+   "max_fetch_age_s": 10800,
+   "error": null
+  },
+  "nws_grid": {
+   "label": "NWS grid",
+   "required": false,
+   "enabled": true,
+   "ok": false,
+   "stale": true,
+   "fetched_at": "2026-12-26T11:40:00Z",
+   "data_time": "2026-12-26T11:12:00Z",
+   "age_s": 27780,
+   "max_age_s": 21600,
+   "max_fetch_age_s": 7200,
+   "error": "HTTP 503"
+  },
+  "alerts": {
+   "label": "NWS alerts",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:52:00Z",
+   "data_time": "2026-12-26T18:52:00Z",
+   "age_s": 180,
+   "max_age_s": 1800,
+   "max_fetch_age_s": 1800,
+   "error": null
+  },
+  "tfr": {
+   "label": "FAA TFR",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:50:00Z",
+   "data_time": "2026-12-26T18:50:00Z",
+   "age_s": 300,
+   "max_age_s": 1800,
+   "max_fetch_age_s": 1800,
+   "error": null
+  },
+  "kp": {
+   "label": "SWPC Kp",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:10:00Z",
+   "data_time": "2026-12-26T18:10:00Z",
+   "age_s": 2700,
+   "max_age_s": 21600,
+   "max_fetch_age_s": 21600,
+   "error": null
+  },
+  "hazards": {
+   "label": "AIRMET/SIGMET",
+   "required": true,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:46:00Z",
+   "data_time": "2026-12-26T18:46:00Z",
+   "age_s": 540,
+   "max_age_s": 3600,
+   "max_fetch_age_s": 3600,
+   "error": null
+  },
+  "airspace": {
+   "label": "FAA airspace",
+   "required": false,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T06:00:00Z",
+   "data_time": "2026-12-26T06:00:00Z",
+   "age_s": 46500,
+   "max_age_s": 604800,
+   "max_fetch_age_s": 604800,
+   "error": null
+  },
+  "radar": {
+   "label": "Radar",
+   "required": false,
+   "enabled": true,
+   "ok": true,
+   "stale": false,
+   "fetched_at": "2026-12-26T18:52:00Z",
+   "data_time": "2026-12-26T18:50:00Z",
+   "age_s": 300,
+   "max_age_s": 1800,
+   "max_fetch_age_s": 1800,
+   "error": null
+  }
+ },
+ "verdict": {
+  "level": "CAUTION",
+  "label": "WX CAUTION",
+  "reasons": [
+   {
+    "code": "tfr_manual",
+    "severity": "caution",
+    "text": "Unmapped VA TFR: check NOTAMs",
+    "source": "tfr",
+    "value": null,
+    "limit": null
+   }
+  ],
+  "confidence": {
+   "score": 80,
+   "level": "HIGH"
+  },
+  "assessed_at": "2026-12-26T18:55:00Z"
+ },
+ "now": {
+  "station": "KNTU",
+  "observed_at": "2026-12-26T17:56:00Z",
+  "age_s": 3540,
+  "wind": {
+   "sfc": {
+    "spd": 8,
+    "dir": 250,
+    "vrb": false,
+    "gust": 10.5
+   },
+   "ft260": {
+    "spd": 7.7,
+    "dir": 227.0,
+    "vrb": false
+   },
+   "ft400": {
+    "spd": 10.7,
+    "dir": 227.0,
+    "vrb": false
+   },
+   "ft590": {
+    "spd": 6.4,
+    "dir": null,
+    "vrb": false
+   }
+  },
+  "gust_source": "openmeteo",
+  "vis_sm": 10.0,
+  "ceiling_ft": null,
+  "wx": null,
+  "temp_c": 8.9,
+  "dewpoint_c": -7.8,
+  "altimeter_hpa": 1030.2,
+  "density_alt_ft": -760,
+  "light": "day",
+  "sun": {
+   "civil_dawn": "2026-12-26T11:46:00Z",
+   "sunrise": "2026-12-26T12:15:00Z",
+   "sunset": "2026-12-26T21:54:00Z",
+   "civil_dusk": "2026-12-26T22:23:00Z"
+  }
+ },
+ "outlook": [
+  {
+   "t": "2026-12-26T18:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 6.0,
+     "dir": 218.0,
+     "vrb": false,
+     "gust": 10.5
+    },
+    "ft260": {
+     "spd": 7.7,
+     "dir": 227.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.7,
+     "dir": 227.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 6.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 8.8,
+   "dewpoint_c": -7.0,
+   "density_alt_ft": -1300,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 100,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-26T19:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 6.4,
+     "dir": 225.0,
+     "vrb": false,
+     "gust": 10.3
+    },
+    "ft260": {
+     "spd": 8.4,
+     "dir": 228.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 11.2,
+     "dir": 228.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 7.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 69.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 8.8,
+   "dewpoint_c": -4.4,
+   "density_alt_ft": -1300,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 100,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-26T20:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 5.5,
+     "dir": 216.0,
+     "vrb": false,
+     "gust": 8.9
+    },
+    "ft260": {
+     "spd": 7.7,
+     "dir": 229.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 11.0,
+     "dir": 229.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 8.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 8.6,
+   "dewpoint_c": -3.0,
+   "density_alt_ft": -1270,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 99,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-26T21:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 4.4,
+     "dir": 222.0,
+     "vrb": false,
+     "gust": 9.7
+    },
+    "ft260": {
+     "spd": 8.3,
+     "dir": 226.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.9,
+     "dir": 226.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 9.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.6,
+   "dewpoint_c": -0.9,
+   "density_alt_ft": -1390,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 99,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-26T22:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.7,
+     "dir": 225.0,
+     "vrb": false,
+     "gust": 8.4
+    },
+    "ft260": {
+     "spd": 8.4,
+     "dir": 228.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.4,
+     "dir": 228.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 10.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 5.8,
+   "dewpoint_c": -0.0,
+   "density_alt_ft": -1640,
+   "cape": 0.0,
+   "light": "civil",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "twilight",
+     "severity": "caution",
+     "text": "Civil twilight",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 98,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-26T23:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 4.0,
+     "dir": 222.0,
+     "vrb": false,
+     "gust": 7.2
+    },
+    "ft260": {
+     "spd": 9.0,
+     "dir": 225.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.4,
+     "dir": 225.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 11.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 4.6,
+   "dewpoint_c": -0.0,
+   "density_alt_ft": -1790,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 98,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T00:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.8,
+     "dir": 228.0,
+     "vrb": false,
+     "gust": 7.8
+    },
+    "ft260": {
+     "spd": 9.8,
+     "dir": 219.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 11.2,
+     "dir": 219.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 12.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 1.0,
+   "cloud_low_pct": 1.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 3.6,
+   "dewpoint_c": -1.0,
+   "density_alt_ft": -1890,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 97,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T01:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.7,
+     "dir": 196.0,
+     "vrb": false,
+     "gust": 6.8
+    },
+    "ft260": {
+     "spd": 8.7,
+     "dir": 218.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 11.0,
+     "dir": 218.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 13.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 1.0,
+   "cloud_low_pct": 1.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 3.0,
+   "dewpoint_c": -1.0,
+   "density_alt_ft": -1940,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 96,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T02:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.5,
+     "dir": 193.0,
+     "vrb": false,
+     "gust": 6.8
+    },
+    "ft260": {
+     "spd": 8.0,
+     "dir": 221.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.5,
+     "dir": 221.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 13.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 2.0,
+   "cloud_low_pct": 2.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 2.5,
+   "dewpoint_c": -0.6,
+   "density_alt_ft": -2010,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 96,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T03:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.5,
+     "dir": 200.0,
+     "vrb": false,
+     "gust": 6.0
+    },
+    "ft260": {
+     "spd": 8.4,
+     "dir": 223.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 9.7,
+     "dir": 223.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 12.8,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 3.0,
+   "cloud_low_pct": 3.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 2.0,
+   "dewpoint_c": -0.9,
+   "density_alt_ft": -2070,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 95,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T04:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.9,
+     "dir": 202.0,
+     "vrb": false,
+     "gust": 6.6
+    },
+    "ft260": {
+     "spd": 9.3,
+     "dir": 222.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 8.3,
+     "dir": 222.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 12.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 4.0,
+   "cloud_low_pct": 4.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 1.6,
+   "dewpoint_c": -1.0,
+   "density_alt_ft": -2120,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 95,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T05:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.5,
+     "dir": 190.0,
+     "vrb": false,
+     "gust": 6.2
+    },
+    "ft260": {
+     "spd": 9.0,
+     "dir": 223.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 8.1,
+     "dir": 223.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 11.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 66.0,
+   "cloud_low_pct": 7.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 1.2,
+   "dewpoint_c": -1.2,
+   "density_alt_ft": -2130,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 94,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T06:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 2.1,
+     "dir": 215.0,
+     "vrb": false,
+     "gust": 4.9
+    },
+    "ft260": {
+     "spd": 7.7,
+     "dir": 220.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 8.0,
+     "dir": 220.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 11.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 5.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 1.4,
+   "dewpoint_c": -1.2,
+   "density_alt_ft": -2110,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 93,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T07:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.4,
+     "dir": 207.0,
+     "vrb": false,
+     "gust": 5.8
+    },
+    "ft260": {
+     "spd": 8.1,
+     "dir": 210.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 8.3,
+     "dir": 210.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 11.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 97.0,
+   "cloud_low_pct": 5.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 1.4,
+   "dewpoint_c": -1.0,
+   "density_alt_ft": -2120,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 93,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T08:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 2.9,
+     "dir": 213.0,
+     "vrb": false,
+     "gust": 5.6
+    },
+    "ft260": {
+     "spd": 7.9,
+     "dir": 213.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 7.6,
+     "dir": 213.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 10.0,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 9.6,
+   "ceiling_ft": null,
+   "cloud_pct": 16.0,
+   "cloud_low_pct": 8.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 0.8,
+   "dewpoint_c": -1.3,
+   "density_alt_ft": -2180,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 92,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T09:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 2.8,
+     "dir": 181.0,
+     "vrb": false,
+     "gust": 4.5
+    },
+    "ft260": {
+     "spd": 5.9,
+     "dir": 211.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 6.9,
+     "dir": 211.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 7.8,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 9.4,
+   "ceiling_ft": null,
+   "cloud_pct": 95.0,
+   "cloud_low_pct": 9.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 0.9,
+   "dewpoint_c": -1.0,
+   "density_alt_ft": -2170,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 92,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T10:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 2.7,
+     "dir": 185.0,
+     "vrb": false,
+     "gust": 4.3
+    },
+    "ft260": {
+     "spd": 4.9,
+     "dir": 198.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 7.1,
+     "dir": 198.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 7.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 9.2,
+   "ceiling_ft": null,
+   "cloud_pct": 68.0,
+   "cloud_low_pct": 10.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 0.4,
+   "dewpoint_c": -1.5,
+   "density_alt_ft": -2230,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 91,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T11:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.4,
+     "dir": 207.0,
+     "vrb": false,
+     "gust": 5.8
+    },
+    "ft260": {
+     "spd": 6.3,
+     "dir": 201.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 8.5,
+     "dir": 201.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 7.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 9.2,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 12.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 0.4,
+   "dewpoint_c": -1.4,
+   "density_alt_ft": -2240,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 90,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T12:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 2.6,
+     "dir": 61.0,
+     "vrb": false,
+     "gust": 2.5
+    },
+    "ft260": {
+     "spd": 1.0,
+     "dir": 178.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 6.6,
+     "dir": 178.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 7.7,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 8.3,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 11.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 0.4,
+   "dewpoint_c": -1.2,
+   "density_alt_ft": -2220,
+   "cape": 0.0,
+   "light": "civil",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "twilight",
+     "severity": "caution",
+     "text": "Civil twilight",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 90,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T13:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 2.1,
+     "dir": 82.0,
+     "vrb": false,
+     "gust": 3.3
+    },
+    "ft260": {
+     "spd": 4.1,
+     "dir": 196.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 5.2,
+     "dir": 196.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 6.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 8.1,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 19.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 0.8,
+   "dewpoint_c": -0.2,
+   "density_alt_ft": -2140,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 89,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T14:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 0.4,
+     "dir": 257.0,
+     "vrb": false,
+     "gust": 1.0
+    },
+    "ft260": {
+     "spd": 3.9,
+     "dir": 191.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 6.3,
+     "dir": 191.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 8.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 8.6,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 12.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 3.0,
+   "dewpoint_c": 1.7,
+   "density_alt_ft": -1880,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 89,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T15:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 1.7,
+     "dir": 83.0,
+     "vrb": false,
+     "gust": 8.4
+    },
+    "ft260": {
+     "spd": 5.6,
+     "dir": 125.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 7.3,
+     "dir": 125.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 8.7,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 6.2,
+   "dewpoint_c": 2.8,
+   "density_alt_ft": -1500,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 88,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T16:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 4.3,
+     "dir": 103.0,
+     "vrb": false,
+     "gust": 7.8
+    },
+    "ft260": {
+     "spd": 6.6,
+     "dir": 163.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 5.6,
+     "dir": 163.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 10.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 1.0,
+   "precip_mm": 0.0,
+   "temp_c": 8.8,
+   "dewpoint_c": 4.4,
+   "density_alt_ft": -1160,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 87,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T17:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 5.9,
+     "dir": 94.0,
+     "vrb": false,
+     "gust": 9.5
+    },
+    "ft260": {
+     "spd": 8.9,
+     "dir": 174.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 5.4,
+     "dir": 174.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 11.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 4.0,
+   "precip_prob": 3.0,
+   "precip_mm": 0.0,
+   "temp_c": 10.3,
+   "dewpoint_c": 4.9,
+   "density_alt_ft": -920,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 87,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T18:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 2.7,
+     "dir": 107.0,
+     "vrb": false,
+     "gust": 4.1
+    },
+    "ft260": {
+     "spd": 3.5,
+     "dir": 107.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.6,
+     "dir": 107.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 10.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 99.0,
+   "precip_prob": 4.0,
+   "precip_mm": 0.0,
+   "temp_c": 10.4,
+   "dewpoint_c": 5.8,
+   "density_alt_ft": -890,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 99.0,
+     "limit": 50
+    },
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 86,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T19:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.7,
+     "dir": 109.0,
+     "vrb": false,
+     "gust": 6.4
+    },
+    "ft260": {
+     "spd": 5.5,
+     "dir": 88.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 9.3,
+     "dir": 88.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 7.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 6.0,
+   "precip_mm": 0.0,
+   "temp_c": 10.7,
+   "dewpoint_c": 5.2,
+   "density_alt_ft": -830,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 86,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T20:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 1.8,
+     "dir": 324.0,
+     "vrb": false,
+     "gust": 5.2
+    },
+    "ft260": {
+     "spd": 4.6,
+     "dir": 55.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 5.8,
+     "dir": 55.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 8.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 7.0,
+   "precip_mm": 0.4,
+   "temp_c": 9.6,
+   "dewpoint_c": 5.7,
+   "density_alt_ft": -940,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.4 mm/h",
+     "source": "openmeteo",
+     "value": 0.4,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 85,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T21:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 7.1,
+     "dir": 43.0,
+     "vrb": false,
+     "gust": 14.4
+    },
+    "ft260": {
+     "spd": 13.2,
+     "dir": 20.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 6.3,
+     "dir": 20.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 9.9,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 6.0,
+   "precip_mm": 0.0,
+   "temp_c": 8.9,
+   "dewpoint_c": 5.1,
+   "density_alt_ft": -990,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 84,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T22:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 9.8,
+     "dir": 61.0,
+     "vrb": false,
+     "gust": 19.0
+    },
+    "ft260": {
+     "spd": 19.1,
+     "dir": 32.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 13.1,
+     "dir": 32.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 10.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 97.0,
+   "precip_prob": 12.0,
+   "precip_mm": 0.0,
+   "temp_c": 8.6,
+   "dewpoint_c": 5.1,
+   "density_alt_ft": -960,
+   "cape": 0.0,
+   "light": "civil",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "caution",
+     "text": "Surface gust 19 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.0,
+     "limit": 15
+    },
+    {
+     "code": "wind_260",
+     "severity": "caution",
+     "text": "Wind at 260 ft 19 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.1,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 97.0,
+     "limit": 50
+    },
+    {
+     "code": "twilight",
+     "severity": "caution",
+     "text": "Civil twilight",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 84,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-27T23:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 8.2,
+     "dir": 67.0,
+     "vrb": false,
+     "gust": 19.2
+    },
+    "ft260": {
+     "spd": 19.4,
+     "dir": 45.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 17.0,
+     "dir": 45.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 9.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 6.5,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 16.0,
+   "precip_mm": 0.7,
+   "temp_c": 8.9,
+   "dewpoint_c": 6.7,
+   "density_alt_ft": -890,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 0.7 mm/h",
+     "source": "openmeteo",
+     "value": 0.7,
+     "limit": 0.5
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "caution",
+     "text": "Surface gust 19 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.2,
+     "limit": 15
+    },
+    {
+     "code": "wind_260",
+     "severity": "caution",
+     "text": "Wind at 260 ft 19 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.4,
+     "limit": 15
+    },
+    {
+     "code": "wind_400",
+     "severity": "caution",
+     "text": "Wind at 400 ft 17 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 17.0,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 83,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T00:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 9.9,
+     "dir": 67.0,
+     "vrb": false,
+     "gust": 20.6
+    },
+    "ft260": {
+     "spd": 20.7,
+     "dir": 51.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 18.7,
+     "dir": 51.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 10.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 8.8,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 19.0,
+   "precip_mm": 0.0,
+   "temp_c": 9.5,
+   "dewpoint_c": 7.8,
+   "density_alt_ft": -790,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.6,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.7,
+     "limit": 20
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "wind_400",
+     "severity": "caution",
+     "text": "Wind at 400 ft 19 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 18.7,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 83,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T01:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 9.5,
+     "dir": 62.0,
+     "vrb": false,
+     "gust": 20.6
+    },
+    "ft260": {
+     "spd": 20.6,
+     "dir": 75.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 22.6,
+     "dir": 75.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 15.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 9.1,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 33.0,
+   "precip_mm": 0.0,
+   "temp_c": 10.0,
+   "dewpoint_c": 8.1,
+   "density_alt_ft": -650,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.6,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.6,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.6,
+     "limit": 20
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 33% (caution 30)",
+     "source": "openmeteo",
+     "value": 33.0,
+     "limit": 30
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 82,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T02:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 12.4,
+     "dir": 73.0,
+     "vrb": false,
+     "gust": 26.2
+    },
+    "ft260": {
+     "spd": 26.0,
+     "dir": 79.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 28.5,
+     "dir": 79.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 19.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 6.8,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 43.0,
+   "precip_mm": 0.7,
+   "temp_c": 11.4,
+   "dewpoint_c": 9.3,
+   "density_alt_ft": -400,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 26 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 26.2,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 26 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 26.0,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 28 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 28.5,
+     "limit": 20
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 0.7 mm/h",
+     "source": "openmeteo",
+     "value": 0.7,
+     "limit": 0.5
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 43% (caution 30)",
+     "source": "openmeteo",
+     "value": 43.0,
+     "limit": 30
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 81,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T03:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 10.3,
+     "dir": 78.0,
+     "vrb": false,
+     "gust": 27.0
+    },
+    "ft260": {
+     "spd": 22.9,
+     "dir": 85.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 30.7,
+     "dir": 85.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 25.8,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 1.7,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 64.0,
+   "precip_mm": 6.8,
+   "temp_c": 12.4,
+   "dewpoint_c": 11.3,
+   "density_alt_ft": -230,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 27 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 27.0,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.9,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 31 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 30.7,
+     "limit": 20
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 6.8 mm/h",
+     "source": "openmeteo",
+     "value": 6.8,
+     "limit": 0.5
+    },
+    {
+     "code": "vis",
+     "severity": "nogo",
+     "text": "Visibility 1.7 SM",
+     "source": "openmeteo",
+     "value": 1.7,
+     "limit": 3
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 64% (caution 30)",
+     "source": "openmeteo",
+     "value": 64.0,
+     "limit": 30
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 81,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T04:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 8.0,
+     "dir": 103.0,
+     "vrb": false,
+     "gust": 27.8
+    },
+    "ft260": {
+     "spd": 20.3,
+     "dir": 98.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 29.9,
+     "dir": 98.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 23.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 1.3,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 100.0,
+   "precip_mm": 10.8,
+   "temp_c": 12.9,
+   "dewpoint_c": 12.1,
+   "density_alt_ft": -90,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 28 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 27.8,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 20 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.3,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 30 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 29.9,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 100% (limit 70)",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 10.8 mm/h",
+     "source": "openmeteo",
+     "value": 10.8,
+     "limit": 0.5
+    },
+    {
+     "code": "vis",
+     "severity": "nogo",
+     "text": "Visibility 1.3 SM",
+     "source": "openmeteo",
+     "value": 1.3,
+     "limit": 3
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 80,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T05:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 11.4,
+     "dir": 112.0,
+     "vrb": false,
+     "gust": 23.5
+    },
+    "ft260": {
+     "spd": 23.3,
+     "dir": 82.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 31.0,
+     "dir": 82.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.7,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 3.7,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 100.0,
+   "precip_mm": 1.8,
+   "temp_c": 14.0,
+   "dewpoint_c": 12.6,
+   "density_alt_ft": 130,
+   "cape": 50.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 24 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 23.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 23.3,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 31 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 31.0,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 100% (limit 70)",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 1.8 mm/h",
+     "source": "openmeteo",
+     "value": 1.8,
+     "limit": 0.5
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "vis",
+     "severity": "caution",
+     "text": "Visibility 3.7 SM",
+     "source": "openmeteo",
+     "value": 3.7,
+     "limit": 3
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 80,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T06:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 14.6,
+     "dir": 108.0,
+     "vrb": false,
+     "gust": 33.6
+    },
+    "ft260": {
+     "spd": 27.6,
+     "dir": 95.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 22.3,
+     "dir": 95.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 1.5,
+   "ceiling_ft": null,
+   "cloud_pct": 95.0,
+   "cloud_low_pct": 87.0,
+   "precip_prob": 100.0,
+   "precip_mm": 7.6,
+   "temp_c": 14.6,
+   "dewpoint_c": 13.5,
+   "density_alt_ft": 270,
+   "cape": 40.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 34 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 33.6,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 28 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 27.6,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 22 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.3,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 100% (limit 70)",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 7.6 mm/h",
+     "source": "openmeteo",
+     "value": 7.6,
+     "limit": 0.5
+    },
+    {
+     "code": "vis",
+     "severity": "nogo",
+     "text": "Visibility 1.5 SM",
+     "source": "openmeteo",
+     "value": 1.5,
+     "limit": 3
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 87.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 79,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T07:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 10.5,
+     "dir": 99.0,
+     "vrb": false,
+     "gust": 26.0
+    },
+    "ft260": {
+     "spd": 21.4,
+     "dir": 152.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 15.7,
+     "dir": 152.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 1.7,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 95.0,
+   "precip_mm": 6.5,
+   "temp_c": 14.7,
+   "dewpoint_c": 13.9,
+   "density_alt_ft": 370,
+   "cape": 30.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 26 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 26.0,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.4,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 95% (limit 70)",
+     "source": "openmeteo",
+     "value": 95.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 6.5 mm/h",
+     "source": "openmeteo",
+     "value": 6.5,
+     "limit": 0.5
+    },
+    {
+     "code": "vis",
+     "severity": "nogo",
+     "text": "Visibility 1.7 SM",
+     "source": "openmeteo",
+     "value": 1.7,
+     "limit": 3
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "wind_400",
+     "severity": "caution",
+     "text": "Wind at 400 ft 16 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 15.7,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 78,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T08:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 14.3,
+     "dir": 88.0,
+     "vrb": false,
+     "gust": 35.4
+    },
+    "ft260": {
+     "spd": 28.8,
+     "dir": 178.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 21.4,
+     "dir": 178.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 28.0,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 1.7,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 95.0,
+   "precip_mm": 6.5,
+   "temp_c": 15.0,
+   "dewpoint_c": 14.2,
+   "density_alt_ft": 540,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 35 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 35.4,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 29 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 28.8,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.4,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 95% (limit 70)",
+     "source": "openmeteo",
+     "value": 95.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 6.5 mm/h",
+     "source": "openmeteo",
+     "value": 6.5,
+     "limit": 0.5
+    },
+    {
+     "code": "vis",
+     "severity": "nogo",
+     "text": "Visibility 1.7 SM",
+     "source": "openmeteo",
+     "value": 1.7,
+     "limit": 3
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 78,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T09:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 14.3,
+     "dir": 110.0,
+     "vrb": false,
+     "gust": 30.5
+    },
+    "ft260": {
+     "spd": 25.3,
+     "dir": 179.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 22.6,
+     "dir": 179.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 2.4,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 95.0,
+   "precip_mm": 3.6,
+   "temp_c": 15.7,
+   "dewpoint_c": 14.8,
+   "density_alt_ft": 740,
+   "cape": 60.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 30 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 30.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 25 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 25.3,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.6,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 95% (limit 70)",
+     "source": "openmeteo",
+     "value": 95.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "nogo",
+     "text": "Rain forecast 3.6 mm/h",
+     "source": "openmeteo",
+     "value": 3.6,
+     "limit": 0.5
+    },
+    {
+     "code": "vis",
+     "severity": "nogo",
+     "text": "Visibility 2.4 SM",
+     "source": "openmeteo",
+     "value": 2.4,
+     "limit": 3
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 77,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T10:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 11.5,
+     "dir": 160.0,
+     "vrb": false,
+     "gust": 22.8
+    },
+    "ft260": {
+     "spd": 19.9,
+     "dir": 173.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 21.8,
+     "dir": 173.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.7,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 9.8,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 68.0,
+   "precip_prob": 95.0,
+   "precip_mm": 0.0,
+   "temp_c": 13.5,
+   "dewpoint_c": 12.2,
+   "density_alt_ft": 560,
+   "cape": 62.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.8,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 22 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.8,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 95% (limit 70)",
+     "source": "openmeteo",
+     "value": 95.0,
+     "limit": 70
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "wind_260",
+     "severity": "caution",
+     "text": "Wind at 260 ft 20 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.9,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 68.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 77,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T11:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 10.7,
+     "dir": 179.0,
+     "vrb": false,
+     "gust": 17.4
+    },
+    "ft260": {
+     "spd": 15.8,
+     "dir": 152.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 15.5,
+     "dir": 152.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.9,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 95.0,
+   "precip_mm": 0.0,
+   "temp_c": 11.0,
+   "dewpoint_c": 9.8,
+   "density_alt_ft": 270,
+   "cape": 50.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 95% (limit 70)",
+     "source": "openmeteo",
+     "value": 95.0,
+     "limit": 70
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "caution",
+     "text": "Surface gust 17 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 17.4,
+     "limit": 15
+    },
+    {
+     "code": "wind_260",
+     "severity": "caution",
+     "text": "Wind at 260 ft 16 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 15.8,
+     "limit": 15
+    },
+    {
+     "code": "wind_400",
+     "severity": "caution",
+     "text": "Wind at 400 ft 16 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 15.5,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 76,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T12:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 14.1,
+     "dir": 212.0,
+     "vrb": false,
+     "gust": 10.4
+    },
+    "ft260": {
+     "spd": 9.1,
+     "dir": 352.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 6.8,
+     "dir": 352.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 27.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 95.0,
+   "precip_mm": 0.4,
+   "temp_c": 9.5,
+   "dewpoint_c": 8.0,
+   "density_alt_ft": 100,
+   "cape": 35.0,
+   "light": "civil",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 95% (limit 70)",
+     "source": "openmeteo",
+     "value": 95.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.4 mm/h",
+     "source": "openmeteo",
+     "value": 0.4,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "twilight",
+     "severity": "caution",
+     "text": "Civil twilight",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 75,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T13:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 12.4,
+     "dir": 287.0,
+     "vrb": false,
+     "gust": 20.4
+    },
+    "ft260": {
+     "spd": 12.5,
+     "dir": 325.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 13.3,
+     "dir": 325.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 27.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 78.0,
+   "precip_mm": 0.1,
+   "temp_c": 10.4,
+   "dewpoint_c": 9.2,
+   "density_alt_ft": 230,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 20 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.4,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 78% (limit 70)",
+     "source": "openmeteo",
+     "value": 78.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.1 mm/h",
+     "source": "openmeteo",
+     "value": 0.1,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 75,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T14:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 22.8,
+     "dir": 316.0,
+     "vrb": false,
+     "gust": 29.5
+    },
+    "ft260": {
+     "spd": 21.0,
+     "dir": 352.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 22.4,
+     "dir": 352.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 25.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 78.0,
+   "precip_mm": 0.2,
+   "temp_c": 8.9,
+   "dewpoint_c": 6.7,
+   "density_alt_ft": -20,
+   "cape": 10.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "wind_sfc",
+     "severity": "nogo",
+     "text": "Surface wind 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.8,
+     "limit": 20
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 30 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 29.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.0,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 22 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.4,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 78% (limit 70)",
+     "source": "openmeteo",
+     "value": 78.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.2 mm/h",
+     "source": "openmeteo",
+     "value": 0.2,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 74,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T15:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 21.3,
+     "dir": 316.0,
+     "vrb": false,
+     "gust": 34.2
+    },
+    "ft260": {
+     "spd": 25.6,
+     "dir": 330.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 27.5,
+     "dir": 330.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 24.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 78.0,
+   "precip_mm": 0.2,
+   "temp_c": 8.3,
+   "dewpoint_c": 5.9,
+   "density_alt_ft": -170,
+   "cape": 10.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "wind_sfc",
+     "severity": "nogo",
+     "text": "Surface wind 21 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.3,
+     "limit": 20
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 34 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 34.2,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 26 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 25.6,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 28 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 27.5,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 78% (limit 70)",
+     "source": "openmeteo",
+     "value": 78.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.2 mm/h",
+     "source": "openmeteo",
+     "value": 0.2,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 74,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T16:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 23.0,
+     "dir": 315.0,
+     "vrb": false,
+     "gust": 38.1
+    },
+    "ft260": {
+     "spd": 34.0,
+     "dir": 316.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 36.3,
+     "dir": 316.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 25.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 78.0,
+   "precip_mm": 0.3,
+   "temp_c": 7.9,
+   "dewpoint_c": 5.6,
+   "density_alt_ft": -270,
+   "cape": 10.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "wind_sfc",
+     "severity": "nogo",
+     "text": "Surface wind 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 23.0,
+     "limit": 20
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 38 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 38.1,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 34 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 34.0,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 36 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 36.3,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 78% (limit 70)",
+     "source": "openmeteo",
+     "value": 78.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.3 mm/h",
+     "source": "openmeteo",
+     "value": 0.3,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 73,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T17:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 21.5,
+     "dir": 322.0,
+     "vrb": false,
+     "gust": 39.1
+    },
+    "ft260": {
+     "spd": 34.3,
+     "dir": 312.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 36.8,
+     "dir": 312.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 78.0,
+   "precip_mm": 0.4,
+   "temp_c": 8.1,
+   "dewpoint_c": 5.8,
+   "density_alt_ft": -270,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "wind_sfc",
+     "severity": "nogo",
+     "text": "Surface wind 22 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.5,
+     "limit": 20
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 39 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 39.1,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 34 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 34.3,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 37 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 36.8,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 78% (limit 70)",
+     "source": "openmeteo",
+     "value": 78.0,
+     "limit": 70
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.4 mm/h",
+     "source": "openmeteo",
+     "value": 0.4,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "alert",
+     "severity": "caution",
+     "text": "Flood Watch in effect",
+     "source": "alerts",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 72,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T18:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 19.1,
+     "dir": 312.0,
+     "vrb": false,
+     "gust": 35.4
+    },
+    "ft260": {
+     "spd": 32.9,
+     "dir": 319.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 35.3,
+     "dir": 319.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 78.0,
+   "precip_mm": 0.2,
+   "temp_c": 8.2,
+   "dewpoint_c": 5.6,
+   "density_alt_ft": -280,
+   "cape": 10.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 35 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 35.4,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 33 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 32.9,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 35 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 35.3,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 78% (limit 70)",
+     "source": "openmeteo",
+     "value": 78.0,
+     "limit": 70
+    },
+    {
+     "code": "wind_sfc",
+     "severity": "caution",
+     "text": "Surface wind 19 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.1,
+     "limit": 15
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.2 mm/h",
+     "source": "openmeteo",
+     "value": 0.2,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 72,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T19:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 18.1,
+     "dir": 300.0,
+     "vrb": false,
+     "gust": 31.9
+    },
+    "ft260": {
+     "spd": 29.8,
+     "dir": 316.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 31.9,
+     "dir": 316.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 25.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 34.0,
+   "precip_mm": 0.3,
+   "temp_c": 7.4,
+   "dewpoint_c": 5.2,
+   "density_alt_ft": -450,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 32 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 31.9,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 30 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 29.8,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 32 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 31.9,
+     "limit": 20
+    },
+    {
+     "code": "wind_sfc",
+     "severity": "caution",
+     "text": "Surface wind 18 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 18.1,
+     "limit": 15
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 34% (caution 30)",
+     "source": "openmeteo",
+     "value": 34.0,
+     "limit": 30
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.3 mm/h",
+     "source": "openmeteo",
+     "value": 0.3,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 71,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T20:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 18.0,
+     "dir": 304.0,
+     "vrb": false,
+     "gust": 31.1
+    },
+    "ft260": {
+     "spd": 29.2,
+     "dir": 318.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 31.2,
+     "dir": 318.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 25.6,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 34.0,
+   "precip_mm": 0.4,
+   "temp_c": 7.4,
+   "dewpoint_c": 5.2,
+   "density_alt_ft": -540,
+   "cape": 10.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 31 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 31.1,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 29 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 29.2,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 31 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 31.2,
+     "limit": 20
+    },
+    {
+     "code": "wind_sfc",
+     "severity": "caution",
+     "text": "Surface wind 18 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 18.0,
+     "limit": 15
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 34% (caution 30)",
+     "source": "openmeteo",
+     "value": 34.0,
+     "limit": 30
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.4 mm/h",
+     "source": "openmeteo",
+     "value": 0.4,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 71,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T21:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 16.4,
+     "dir": 303.0,
+     "vrb": false,
+     "gust": 31.5
+    },
+    "ft260": {
+     "spd": 24.5,
+     "dir": 314.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 26.4,
+     "dir": 314.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 34.0,
+   "precip_mm": 0.4,
+   "temp_c": 7.3,
+   "dewpoint_c": 5.3,
+   "density_alt_ft": -610,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 32 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 31.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 24 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 24.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 26 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 26.4,
+     "limit": 20
+    },
+    {
+     "code": "wind_sfc",
+     "severity": "caution",
+     "text": "Surface wind 16 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 16.4,
+     "limit": 15
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 34% (caution 30)",
+     "source": "openmeteo",
+     "value": 34.0,
+     "limit": 30
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.4 mm/h",
+     "source": "openmeteo",
+     "value": 0.4,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 70,
+    "level": "HIGH"
+   }
+  },
+  {
+   "t": "2026-12-28T22:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 15.2,
+     "dir": 300.0,
+     "vrb": false,
+     "gust": 28.4
+    },
+    "ft260": {
+     "spd": 23.5,
+     "dir": 305.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 25.0,
+     "dir": 305.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 25.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 34.0,
+   "precip_mm": 0.2,
+   "temp_c": 6.8,
+   "dewpoint_c": 4.8,
+   "density_alt_ft": -730,
+   "cape": 0.0,
+   "light": "civil",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 28 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 28.4,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 24 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 23.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 25 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 25.0,
+     "limit": 20
+    },
+    {
+     "code": "wind_sfc",
+     "severity": "caution",
+     "text": "Surface wind 15 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 15.2,
+     "limit": 15
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 34% (caution 30)",
+     "source": "openmeteo",
+     "value": 34.0,
+     "limit": 30
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.2 mm/h",
+     "source": "openmeteo",
+     "value": 0.2,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    },
+    {
+     "code": "twilight",
+     "severity": "caution",
+     "text": "Civil twilight",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 69,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-28T23:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 14.7,
+     "dir": 301.0,
+     "vrb": false,
+     "gust": 28.0
+    },
+    "ft260": {
+     "spd": 22.6,
+     "dir": 307.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 24.4,
+     "dir": 307.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 25.3,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 34.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.0,
+   "dewpoint_c": 4.7,
+   "density_alt_ft": -770,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 28 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 28.0,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 22.6,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 24 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 24.4,
+     "limit": 20
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 34% (caution 30)",
+     "source": "openmeteo",
+     "value": 34.0,
+     "limit": 30
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 69,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T00:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 14.0,
+     "dir": 302.0,
+     "vrb": false,
+     "gust": 25.5
+    },
+    "ft260": {
+     "spd": 21.8,
+     "dir": 301.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 23.4,
+     "dir": 301.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 34.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.1,
+   "dewpoint_c": 4.8,
+   "density_alt_ft": -810,
+   "cape": 10.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 26 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 25.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 22 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.8,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 23.4,
+     "limit": 20
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "precip_prob",
+     "severity": "caution",
+     "text": "Rain chance 34% (caution 30)",
+     "source": "openmeteo",
+     "value": 34.0,
+     "limit": 30
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 68,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T01:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 12.3,
+     "dir": 303.0,
+     "vrb": false,
+     "gust": 23.7
+    },
+    "ft260": {
+     "spd": 20.5,
+     "dir": 304.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 21.9,
+     "dir": 304.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 27.0,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 2.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.2,
+   "dewpoint_c": 4.7,
+   "density_alt_ft": -810,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 24 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 23.7,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 20 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.5,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 22 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 21.9,
+     "limit": 20
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 68,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T02:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 11.1,
+     "dir": 301.0,
+     "vrb": false,
+     "gust": 23.1
+    },
+    "ft260": {
+     "spd": 18.4,
+     "dir": 306.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 19.8,
+     "dir": 306.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 26.7,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 2.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.0,
+   "dewpoint_c": 4.7,
+   "density_alt_ft": -850,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 23 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 23.1,
+     "limit": 20
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "wind_260",
+     "severity": "caution",
+     "text": "Wind at 260 ft 18 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 18.4,
+     "limit": 15
+    },
+    {
+     "code": "wind_400",
+     "severity": "caution",
+     "text": "Wind at 400 ft 20 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.8,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 67,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T03:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 9.9,
+     "dir": 298.0,
+     "vrb": false,
+     "gust": 20.0
+    },
+    "ft260": {
+     "spd": 16.4,
+     "dir": 304.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 17.4,
+     "dir": 304.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 24.9,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 2.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.1,
+   "dewpoint_c": 4.7,
+   "density_alt_ft": -860,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 20 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 20.0,
+     "limit": 20
+    },
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "wind_260",
+     "severity": "caution",
+     "text": "Wind at 260 ft 16 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 16.4,
+     "limit": 15
+    },
+    {
+     "code": "wind_400",
+     "severity": "caution",
+     "text": "Wind at 400 ft 17 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 17.4,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 66,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T04:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 8.7,
+     "dir": 286.0,
+     "vrb": false,
+     "gust": 18.3
+    },
+    "ft260": {
+     "spd": 14.7,
+     "dir": 299.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 15.7,
+     "dir": 299.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 23.0,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 2.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.0,
+   "dewpoint_c": 4.7,
+   "density_alt_ft": -870,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "caution",
+     "text": "Surface gust 18 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 18.3,
+     "limit": 15
+    },
+    {
+     "code": "wind_400",
+     "severity": "caution",
+     "text": "Wind at 400 ft 16 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 15.7,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 66,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T05:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 7.9,
+     "dir": 279.0,
+     "vrb": false,
+     "gust": 16.1
+    },
+    "ft260": {
+     "spd": 13.4,
+     "dir": 296.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 14.4,
+     "dir": 296.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 21.9,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 100.0,
+   "cloud_low_pct": 100.0,
+   "precip_prob": 2.0,
+   "precip_mm": 0.0,
+   "temp_c": 6.8,
+   "dewpoint_c": 4.4,
+   "density_alt_ft": -900,
+   "cape": 10.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "gust_sfc",
+     "severity": "caution",
+     "text": "Surface gust 16 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 16.1,
+     "limit": 15
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 65,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T06:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 5.4,
+     "dir": 291.0,
+     "vrb": false,
+     "gust": 14.6
+    },
+    "ft260": {
+     "spd": 12.5,
+     "dir": 286.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 13.4,
+     "dir": 286.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 21.7,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 75.0,
+   "cloud_low_pct": 73.0,
+   "precip_prob": 2.0,
+   "precip_mm": 0.0,
+   "temp_c": 6.3,
+   "dewpoint_c": 4.1,
+   "density_alt_ft": -980,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 73.0,
+     "limit": 50
+    }
+   ],
+   "confidence": {
+    "score": 65,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T07:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 4.5,
+     "dir": 263.0,
+     "vrb": false,
+     "gust": 13.6
+    },
+    "ft260": {
+     "spd": 10.2,
+     "dir": 297.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.9,
+     "dir": 297.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 20.8,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 32.0,
+   "cloud_low_pct": 32.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 5.3,
+   "dewpoint_c": 3.8,
+   "density_alt_ft": -1100,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 64,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T08:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 4.1,
+     "dir": 251.0,
+     "vrb": false,
+     "gust": 10.9
+    },
+    "ft260": {
+     "spd": 8.9,
+     "dir": 282.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 9.5,
+     "dir": 282.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 19.1,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 24.0,
+   "cloud_low_pct": 24.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 4.9,
+   "dewpoint_c": 3.7,
+   "density_alt_ft": -1170,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 63,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T09:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 4.3,
+     "dir": 246.0,
+     "vrb": false,
+     "gust": 9.5
+    },
+    "ft260": {
+     "spd": 8.4,
+     "dir": 270.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 9.3,
+     "dir": 270.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 17.7,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 6.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 4.1,
+   "dewpoint_c": 3.4,
+   "density_alt_ft": -1270,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 63,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T10:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.7,
+     "dir": 245.0,
+     "vrb": false,
+     "gust": 7.6
+    },
+    "ft260": {
+     "spd": 7.4,
+     "dir": 271.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 8.3,
+     "dir": 271.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 15.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 5.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 3.8,
+   "dewpoint_c": 3.1,
+   "density_alt_ft": -1310,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 62,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T11:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.5,
+     "dir": 243.0,
+     "vrb": false,
+     "gust": 6.0
+    },
+    "ft260": {
+     "spd": 6.4,
+     "dir": 268.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 7.3,
+     "dir": 268.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 13.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 3.7,
+   "dewpoint_c": 2.8,
+   "density_alt_ft": -1340,
+   "cape": 0.0,
+   "light": "night",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "night",
+     "severity": "nogo",
+     "text": "Night (outside civil twilight)",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 62,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T12:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.3,
+     "dir": 234.0,
+     "vrb": false,
+     "gust": 5.4
+    },
+    "ft260": {
+     "spd": 6.5,
+     "dir": 262.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 7.2,
+     "dir": 262.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 10.0,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 3.5,
+   "dewpoint_c": 2.5,
+   "density_alt_ft": -1390,
+   "cape": 0.0,
+   "light": "civil",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "twilight",
+     "severity": "caution",
+     "text": "Civil twilight",
+     "source": "sun",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": {
+    "score": 61,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T13:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.2,
+     "dir": 232.0,
+     "vrb": false,
+     "gust": 5.4
+    },
+    "ft260": {
+     "spd": 5.6,
+     "dir": 247.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 6.0,
+     "dir": 247.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 8.2,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 4.0,
+   "dewpoint_c": 2.7,
+   "density_alt_ft": -1330,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "GO",
+   "reasons": [],
+   "confidence": {
+    "score": 60,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T14:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 3.7,
+     "dir": 223.0,
+     "vrb": false,
+     "gust": 5.1
+    },
+    "ft260": {
+     "spd": 4.3,
+     "dir": 230.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 4.6,
+     "dir": 230.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 7.0,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 5.7,
+   "dewpoint_c": 3.1,
+   "density_alt_ft": -1130,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "GO",
+   "reasons": [],
+   "confidence": {
+    "score": 60,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T15:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 4.3,
+     "dir": 216.0,
+     "vrb": false,
+     "gust": 7.2
+    },
+    "ft260": {
+     "spd": 6.2,
+     "dir": 203.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 6.5,
+     "dir": 203.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 8.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 7.1,
+   "dewpoint_c": 3.4,
+   "density_alt_ft": -960,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "GO",
+   "reasons": [],
+   "confidence": {
+    "score": 60,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T16:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 5.7,
+     "dir": 208.0,
+     "vrb": false,
+     "gust": 9.7
+    },
+    "ft260": {
+     "spd": 8.3,
+     "dir": 196.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 8.9,
+     "dir": 196.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 11.5,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 8.2,
+   "dewpoint_c": 3.6,
+   "density_alt_ft": -790,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "GO",
+   "reasons": [],
+   "confidence": {
+    "score": 60,
+    "level": "MEDIUM"
+   }
+  },
+  {
+   "t": "2026-12-29T17:00:00Z",
+   "wind": {
+    "sfc": {
+     "spd": 7.7,
+     "dir": 198.0,
+     "vrb": false,
+     "gust": 10.7
+    },
+    "ft260": {
+     "spd": 10.3,
+     "dir": 209.0,
+     "vrb": false
+    },
+    "ft400": {
+     "spd": 10.7,
+     "dir": 209.0,
+     "vrb": false
+    },
+    "ft590": {
+     "spd": 9.4,
+     "dir": null,
+     "vrb": false
+    }
+   },
+   "vis_sm": 10.0,
+   "ceiling_ft": null,
+   "cloud_pct": 0.0,
+   "cloud_low_pct": 0.0,
+   "precip_prob": 0.0,
+   "precip_mm": 0.0,
+   "temp_c": 9.3,
+   "dewpoint_c": 3.9,
+   "density_alt_ft": -630,
+   "cape": 0.0,
+   "light": "day",
+   "verdict": "GO",
+   "reasons": [],
+   "confidence": {
+    "score": 60,
+    "level": "MEDIUM"
+   }
+  }
+ ],
+ "windows": [
+  {
+   "date": "2026-12-26",
+   "rank": 1,
+   "start": "2026-12-26T19:00:00Z",
+   "end": "2026-12-26T23:00:00Z",
+   "verdict": "CAUTION",
+   "margin_kt": 8.8,
+   "max_wind_kt": 11.2,
+   "max_gust_kt": 10.3,
+   "confidence": {
+    "score": 98,
+    "level": "HIGH"
+   },
+   "summary": "Wind to 11 kt, gust 10 kt"
+  },
+  {
+   "date": "2026-12-27",
+   "rank": 1,
+   "start": "2026-12-27T12:00:00Z",
+   "end": "2026-12-27T23:00:00Z",
+   "verdict": "CAUTION",
+   "margin_kt": 0.9,
+   "max_wind_kt": 19.1,
+   "max_gust_kt": 19.0,
+   "confidence": {
+    "score": 84,
+    "level": "HIGH"
+   },
+   "summary": "Wind to 19 kt, gust 19 kt"
+  }
+ ],
+ "flights": [
+  {
+   "id": "f-1a2b",
+   "date": "2026-12-26",
+   "startTime": "09:00",
+   "endTime": "11:00",
+   "drone": "Matrice 300",
+   "mission": "Payload checkout",
+   "pilot": "J. Rivera",
+   "observer": "K. Chen",
+   "reasons": [],
+   "confidence": null,
+   "max_wind_kt": null,
+   "max_gust_kt": null,
+   "max_aloft_kt": null,
+   "status": "ENDED",
+   "verdict": null,
+   "summary": "Ended"
+  },
+  {
+   "id": "f-3c4d",
+   "date": "2026-12-26",
+   "startTime": "14:30",
+   "endTime": "15:30",
+   "drone": "Freefly Astro",
+   "mission": "Autonomy regression",
+   "pilot": "A. Brooks",
+   "observer": "",
+   "status": "SCHEDULED",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "summary": "Unmapped VA TFR: check NOTAMs",
+   "confidence": {
+    "score": 99,
+    "level": "HIGH"
+   },
+   "max_wind_kt": 6.4,
+   "max_gust_kt": 10.3,
+   "max_aloft_kt": 11.2
+  },
+  {
+   "id": "f-5e6f",
+   "date": "2026-12-27",
+   "startTime": "10:00",
+   "endTime": "12:00",
+   "drone": "Matrice 300",
+   "mission": "Range test",
+   "pilot": "J. Rivera",
+   "observer": "M. Patel",
+   "status": "SCHEDULED",
+   "verdict": "CAUTION",
+   "reasons": [
+    {
+     "code": "tfr_manual",
+     "severity": "caution",
+     "text": "Unmapped VA TFR: check NOTAMs",
+     "source": "tfr",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "summary": "Unmapped VA TFR: check NOTAMs",
+   "confidence": {
+    "score": 87,
+    "level": "HIGH"
+   },
+   "max_wind_kt": 4.3,
+   "max_gust_kt": 8.4,
+   "max_aloft_kt": 7.3
+  },
+  {
+   "id": "f-7a8b",
+   "date": "2026-12-28",
+   "startTime": "13:00",
+   "endTime": "15:00",
+   "drone": "Skydio X10",
+   "mission": "Sensor mapping",
+   "pilot": "A. Brooks",
+   "observer": "K. Chen",
+   "status": "SCHEDULED",
+   "verdict": "NOGO",
+   "reasons": [
+    {
+     "code": "gust_sfc",
+     "severity": "nogo",
+     "text": "Surface gust 35 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 35.4,
+     "limit": 20
+    },
+    {
+     "code": "wind_260",
+     "severity": "nogo",
+     "text": "Wind at 260 ft 33 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 32.9,
+     "limit": 20
+    },
+    {
+     "code": "wind_400",
+     "severity": "nogo",
+     "text": "Wind at 400 ft 35 kt (limit 20)",
+     "source": "openmeteo",
+     "value": 35.3,
+     "limit": 20
+    },
+    {
+     "code": "precip_prob",
+     "severity": "nogo",
+     "text": "Rain chance 78% (limit 70)",
+     "source": "openmeteo",
+     "value": 78.0,
+     "limit": 70
+    },
+    {
+     "code": "wind_sfc",
+     "severity": "caution",
+     "text": "Surface wind 19 kt (caution 15)",
+     "source": "openmeteo",
+     "value": 19.1,
+     "limit": 15
+    },
+    {
+     "code": "precip",
+     "severity": "caution",
+     "text": "Rain forecast 0.3 mm/h",
+     "source": "openmeteo",
+     "value": 0.3,
+     "limit": 0.5
+    },
+    {
+     "code": "ceiling_unknown",
+     "severity": "caution",
+     "text": "Low cloud, ceiling unknown",
+     "source": "openmeteo",
+     "value": 100.0,
+     "limit": 50
+    }
+   ],
+   "summary": "Surface gust 35 kt (limit 20)",
+   "confidence": {
+    "score": 71,
+    "level": "HIGH"
+   },
+   "max_wind_kt": 19.1,
+   "max_gust_kt": 35.4,
+   "max_aloft_kt": 35.3
+  },
+  {
+   "id": "f-9c0d",
+   "date": "2027-01-08",
+   "startTime": "09:00",
+   "endTime": "10:00",
+   "drone": "Freefly Astro",
+   "mission": "Endurance run",
+   "pilot": "M. Patel",
+   "observer": "TBD",
+   "reasons": [
+    {
+     "code": "no_forecast",
+     "severity": "unknown",
+     "text": "Beyond forecast range",
+     "source": "openmeteo",
+     "value": null,
+     "limit": null
+    }
+   ],
+   "confidence": null,
+   "max_wind_kt": null,
+   "max_gust_kt": null,
+   "max_aloft_kt": null,
+   "status": "SCHEDULED",
+   "verdict": "UNKNOWN",
+   "summary": "Beyond forecast range"
+  }
+ ],
+ "schedule_error": null,
+ "agreement": {
+  "level": "FAIR",
+  "text": "Models differ by up to 2 kt at 260 ft (NWS grid stale)",
+  "rows": [
+   {
+    "source": "openmeteo",
+    "label": "Open-Meteo best match",
+    "sfc_kt": 6.4,
+    "gust_kt": 10.5,
+    "ft260_kt": 9.0
+   },
+   {
+    "source": "gfs_hrrr",
+    "label": "HRRR",
+    "sfc_kt": 8.2,
+    "gust_kt": 13.6,
+    "ft260_kt": 10.9
+   },
+   {
+    "source": "ecmwf_ifs025",
+    "label": "ECMWF",
+    "sfc_kt": 6.8,
+    "gust_kt": 12.0,
+    "ft260_kt": 9.5
+   },
+   {
+    "source": "icon_seamless",
+    "label": "ICON",
+    "sfc_kt": 6.5,
+    "gust_kt": 11.2,
+    "ft260_kt": 9.1
+   }
+  ]
+ },
+ "bias": {
+  "days": 14,
+  "samples": 96,
+  "wind_kt": -1.4,
+  "gust_kt": 0.8,
+  "text": "Forecast ran 1 kt under observed wind (14 days)"
+ },
+ "observations": {
+  "primary": "KNTU",
+  "stations": [
+   {
+    "id": "KNFE",
+    "name": "Fentress NALF",
+    "observed_at": "2026-12-17T14:58:00Z",
+    "age_s": 791820,
+    "stale": true,
+    "wdir": 0,
+    "vrb": false,
+    "wspd": 0,
+    "wgst": null,
+    "vis_sm": 10.0,
+    "ceiling_ft": null,
+    "clouds": [],
+    "wx": null,
+    "temp_c": 6.1,
+    "dewpoint_c": -1.7,
+    "altimeter_hpa": 1028.2,
+    "flt_cat": "VFR",
+    "raw": "METAR KNFE 171458Z AUTO 00000KT 10SM CLR 06/M02 A3036 RMK AO2 SLP283 T00611017 55001"
+   },
+   {
+    "id": "KNTU",
+    "name": "Oceana NAS",
+    "observed_at": "2026-12-26T17:56:00Z",
+    "age_s": 3540,
+    "stale": false,
+    "wdir": 250,
+    "vrb": false,
+    "wspd": 8,
+    "wgst": null,
+    "vis_sm": 10.0,
+    "ceiling_ft": null,
+    "clouds": [],
+    "wx": null,
+    "temp_c": 8.9,
+    "dewpoint_c": -7.8,
+    "altimeter_hpa": 1030.2,
+    "flt_cat": "VFR",
+    "raw": "METAR KNTU 261756Z AUTO 25008KT 10SM CLR 09/M08 A3042 RMK AO2 SLP302 T00891078 10089 21017 58022 $"
+   },
+   {
+    "id": "KORF",
+    "name": "Norfolk Intl",
+    "observed_at": "2026-12-26T17:51:00Z",
+    "age_s": 3840,
+    "stale": false,
+    "wdir": 220,
+    "vrb": false,
+    "wspd": 6,
+    "wgst": null,
+    "vis_sm": 10.0,
+    "ceiling_ft": null,
+    "clouds": [],
+    "wx": null,
+    "temp_c": 8.3,
+    "dewpoint_c": -7.8,
+    "altimeter_hpa": 1030.2,
+    "flt_cat": "VFR",
+    "raw": "METAR KORF 261751Z 22006KT 10SM CLR 08/M08 A3042 RMK AO2 SLP300 T00831078 10094 21011 58019"
+   }
+  ]
+ },
+ "taf": [
+  {
+   "station": "KNTU",
+   "issued_at": "2026-12-26T14:00:00Z",
+   "valid_from": "2026-12-26T15:00:00Z",
+   "valid_to": "2026-12-27T15:00:00Z",
+   "raw": "TAF KNTU 261400Z 2615/2715 VRB06KT 9999 FEW200 QNH2930INS FM270500 19010KT 9999 BKN050 QNH3025INS TX09/2620Z TN05/2708Z FN00319",
+   "stale": false,
+   "periods": [
+    {
+     "from": "2026-12-26T15:00:00Z",
+     "to": "2026-12-27T05:00:00Z",
+     "change": null,
+     "prob": null,
+     "wind": {
+      "sfc": {
+       "spd": 6,
+       "dir": null,
+       "vrb": true,
+       "gust": null
+      },
+      "ft260": null,
+      "ft400": null,
+      "ft590": null
+     },
+     "vis_sm": 6.0,
+     "ceiling_ft": null,
+     "wx": null
+    },
+    {
+     "from": "2026-12-27T05:00:00Z",
+     "to": "2026-12-27T15:00:00Z",
+     "change": "FM",
+     "prob": null,
+     "wind": {
+      "sfc": {
+       "spd": 10,
+       "dir": 190,
+       "vrb": false,
+       "gust": null
+      },
+      "ft260": null,
+      "ft400": null,
+      "ft590": null
+     },
+     "vis_sm": 6.0,
+     "ceiling_ft": 5000,
+     "wx": null
+    }
+   ]
+  },
+  {
+   "station": "KORF",
+   "issued_at": "2026-12-26T17:20:00Z",
+   "valid_from": "2026-12-26T18:00:00Z",
+   "valid_to": "2026-12-27T18:00:00Z",
+   "raw": "TAF KORF 261720Z 2618/2718 20006KT P6SM SCT250 FM262300 21004KT P6SM BKN250",
+   "stale": false,
+   "periods": [
+    {
+     "from": "2026-12-26T18:00:00Z",
+     "to": "2026-12-26T23:00:00Z",
+     "change": null,
+     "prob": null,
+     "wind": {
+      "sfc": {
+       "spd": 6,
+       "dir": 200,
+       "vrb": false,
+       "gust": null
+      },
+      "ft260": null,
+      "ft400": null,
+      "ft590": null
+     },
+     "vis_sm": 6.0,
+     "ceiling_ft": null,
+     "wx": null
+    },
+    {
+     "from": "2026-12-26T23:00:00Z",
+     "to": "2026-12-27T18:00:00Z",
+     "change": "FM",
+     "prob": null,
+     "wind": {
+      "sfc": {
+       "spd": 4,
+       "dir": 210,
+       "vrb": false,
+       "gust": null
+      },
+      "ft260": null,
+      "ft400": null,
+      "ft590": null
+     },
+     "vis_sm": 6.0,
+     "ceiling_ft": 25000,
+     "wx": null
+    }
+   ]
+  }
+ ],
+ "pireps": [
+  {
+   "t": "2026-12-26T18:10:00Z",
+   "age_s": 2700,
+   "alt_ft_msl": 4000,
+   "wdir": null,
+   "wspd": null,
+   "turb": "MOD",
+   "icing": null,
+   "distance_nm": 130,
+   "raw": "IAD UA /OV AML180006/TM 1810/FL040/TP B739/TB MDT CHOP 040 /RM DURC",
+   "low_alt": false
+  },
+  {
+   "t": "2026-12-26T17:30:00Z",
+   "age_s": 5100,
+   "alt_ft_msl": 37000,
+   "wdir": 264,
+   "wspd": 83,
+   "turb": "NEG",
+   "icing": null,
+   "distance_nm": 125,
+   "raw": "ARP UAL1064 3649N 07855W 1730 F370 264/083KT TB SMTH IC",
+   "low_alt": false
+  }
+ ],
+ "alerts": [
+  {
+   "id": "urn:oid:2.49.0.1.840.0.f88f9d2d2b044873acb592e25ee599f3a5571399.001.1",
+   "event": "Flood Watch",
+   "severity": "Severe",
+   "headline": "Flood Watch issued December 26 at 12:55PM EST until December 28 at 1:00PM EST by NWS Wakefield VA",
+   "onset": "2026-12-28T00:00:00Z",
+   "ends": "2026-12-28T18:00:00Z",
+   "expires": "2026-12-27T07:00:00Z"
+  }
+ ],
+ "tfrs": [
+  {
+   "id": "6/0000",
+   "type": "SECURITY",
+   "state": "VA",
+   "description": "Example unmapped VA TFR (sample data)",
+   "distance_nm": null,
+   "contains_site": false,
+   "manual_check": true
+  }
+ ],
+ "hazards": [],
+ "kp": {
+  "current": 3.0,
+  "max_24h": 3.67,
+  "series": [
+   {
+    "t": "2026-12-26T00:00:00Z",
+    "kp": 1.0,
+    "observed": true
+   },
+   {
+    "t": "2026-12-26T03:00:00Z",
+    "kp": 1.0,
+    "observed": true
+   },
+   {
+    "t": "2026-12-26T06:00:00Z",
+    "kp": 1.33,
+    "observed": true
+   },
+   {
+    "t": "2026-12-26T09:00:00Z",
+    "kp": 1.0,
+    "observed": true
+   },
+   {
+    "t": "2026-12-26T12:00:00Z",
+    "kp": 0.67,
+    "observed": true
+   },
+   {
+    "t": "2026-12-26T15:00:00Z",
+    "kp": 1.33,
+    "observed": true
+   },
+   {
+    "t": "2026-12-26T18:00:00Z",
+    "kp": 3.0,
+    "observed": false
+   },
+   {
+    "t": "2026-12-26T21:00:00Z",
+    "kp": 2.67,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T00:00:00Z",
+    "kp": 2.0,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T03:00:00Z",
+    "kp": 3.67,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T06:00:00Z",
+    "kp": 1.67,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T09:00:00Z",
+    "kp": 0.67,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T12:00:00Z",
+    "kp": 0.67,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T15:00:00Z",
+    "kp": 1.0,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T18:00:00Z",
+    "kp": 3.67,
+    "observed": false
+   },
+   {
+    "t": "2026-12-27T21:00:00Z",
+    "kp": 2.67,
+    "observed": false
+   }
+  ]
+ },
+ "airspace": {
+  "authorization": {
+   "status": "NOT_AUTHORIZED",
+   "reference": "",
+   "expires": "",
+   "text": "NOT AUTHORIZED / UNVERIFIED"
+  },
+  "restricted": true,
+  "facility_ceiling_ft": 0,
+  "airspace_class": "E",
+  "laanc": false,
+  "restrictions": [
+   {
+    "name": "National Security UAS Flight Restriction (14 CFR 99.7)",
+    "facility": "NAF Fentress",
+    "floor_ft": 0,
+    "ceiling_ft": 400,
+    "reference": "FDC 7/7282",
+    "contact": "NTU Oceana TRACON 757-433-2968"
+   }
+  ],
+  "banner": {
+   "level": "red",
+   "text": "NOT AUTHORIZED / UNVERIFIED: DoD restriction, NAF Fentress, SFC-400 ft (FDC 7/7282). UAS ceiling 0 ft, no LAANC"
+  }
+ },
+ "counter": {
+  "title": "Days Since Last Major Aircraft Crash",
+  "incident_date": "2024-12-25",
+  "since_utc": "2024-12-25T05:00:00Z",
+  "date_text": "December 25, 2024",
+  "location": "Aktau, Kazakhstan",
+  "aircraft": "Azerbaijan Airlines Flight 8243",
+  "registration": "4K-AZ65",
+  "description": "Embraer 190 crashed near Aktau Airport",
+  "casualties": "38 fatalities, 29 survivors",
+  "image_url": null,
+  "image_caption": "Aircraft shortly before departure"
+ },
+ "links": {
+  "editor_url": "http://ops-pi.local:8080/editor",
+  "logo_url": null,
+  "radar_url": "/api/radar.gif"
+ },
+ "procedures": [
+  {
+   "title": "Progressive altitude test",
+   "lines": [
+    "Hover at 50 ft, check control authority",
+    "Climb to 100 ft, recheck",
+    "Climb to 200 ft, recheck",
+    "Any control difficulty: descend"
+   ]
+  }
+ ],
+ "attribution": [
+  "Weather data by Open-Meteo.com (CC BY 4.0). Open-Meteo licence unconfirmed",
+  "NOAA / NWS / AWC / SWPC, FAA"
+ ]
+}

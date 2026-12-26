@@ -1,0 +1,15 @@
+[Unit]
+Description=Drone ops wall server
+Wants=network-online.target
+After=network-online.target time-sync.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__OPS__
+ExecStart=/usr/bin/python3 __OPS__/server.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

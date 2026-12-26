@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight schedule editor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/css/editor.css">
+</head>
+<body>
+<main>
+  <h1>Flight schedule</h1>
+  <div id="message" role="status" aria-live="polite" hidden></div>
+
+  <div id="legacy" class="card" hidden>
+    <p id="legacy-text"></p>
+    <button type="button" id="legacy-import">Import these flights</button>
+  </div>
+
+  <form id="form" class="card" autocomplete="on">
+    <h2 id="form-title">Add a flight</h2>
+    <label for="date">Date</label>
+    <input type="date" id="date" required>
+    <div class="pair">
+      <div><label for="startTime">Start (site time)</label><input type="time" id="startTime"></div>
+      <div><label for="endTime">End</label><input type="time" id="endTime"></div>
+    </div>
+    <label for="drone">Drone</label>
+    <input type="text" id="drone" maxlength="120" required>
+    <label for="mission">Mission</label>
+    <input type="text" id="mission" maxlength="120" required>
+    <label for="pilot">Pilot</label>
+    <input type="text" id="pilot" maxlength="120" required>
+    <label for="observer">Observer (optional)</label>
+    <input type="text" id="observer" maxlength="120">
+    <div class="actions">
+      <button type="submit" id="save">Add flight</button>
+      <button type="button" id="cancel" class="quiet" hidden>Cancel edit</button>
+    </div>
+  </form>
+
+  <section>
+    <h2>Scheduled flights</h2>
+    <div id="list"><p>Loading the schedule...</p></div>
+  </section>
+
+  <details class="card">
+    <summary>Import from the old editor</summary>
+    <p>On the old editor's browser, open the console and run <code>copy(localStorage.getItem('flights'))</code>, then paste here. Exact duplicates are skipped.</p>
+    <textarea id="paste" rows="5" aria-label="Old schedule JSON"></textarea>
+    <button type="button" id="import">Import flights</button>
+  </details>
+
+  <button type="button" id="clear" class="danger">Clear all flights</button>
+</main>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/editor.js"></script>
+</body>
+</html>

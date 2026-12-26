@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight ops wall</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/css/wall.css">
+</head>
+<body>
+<div id="stage">
+  <header id="header">
+    <div id="brand">
+      <img id="logo" alt="" hidden>
+      <div>
+        <div id="team">UAS ops</div>
+        <div id="editor-url"></div>
+      </div>
+    </div>
+    <div id="clockbox">
+      <div id="clock">--:--:--</div>
+      <div id="sun"></div>
+    </div>
+    <div id="chips" aria-label="Data source ages"></div>
+  </header>
+  <div id="banner" class="red">Airspace status unknown</div>
+
+  <main id="panels">
+    <section id="now-row">
+      <div id="verdict" class="panel v-unknown"></div>
+      <div id="aloft" class="panel"></div>
+      <div id="stations" class="panel"></div>
+    </section>
+    <section id="outlook-row">
+      <div id="outlook" class="panel"></div>
+      <div id="windows" class="panel"></div>
+    </section>
+    <section id="bottom-row">
+      <div id="flights" class="panel"></div>
+      <div id="rotator" class="panel"></div>
+      <div id="counter" class="panel"></div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <div id="sample-flag" hidden>Sample data, not live</div>
+</div>
+
+<!-- Visible until the first good render, so a broken script can never leave a verdict on screen. -->
+<div id="blackout">
+  <div class="blackout-box">
+    <div class="blackout-word">NO DATA</div>
+    <div id="blackout-why">The screen has not loaded any data yet.</div>
+    <div class="blackout-act">Do not use this screen to decide whether to fly. Call 1-800-WX-BRIEF.</div>
+    <div id="blackout-since"></div>
+  </div>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/wall.js"></script>
+</body>
+</html>
